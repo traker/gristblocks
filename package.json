@@ -2,16 +2,15 @@
   "name": "gristblocks",
   "private": true,
   "version": "0.1.0",
-  "description": "Constructeur visuel d'interfaces métier pour Grist, sans serveur Lowcoder.",
+  "description": "Constructeur visuel d'interfaces metier pour Grist, fork autonome du client Lowcoder.",
   "license": "AGPL-3.0-only",
-  "workspaces": [
-    "packages/*",
-    "apps/*"
-  ],
   "scripts": {
-    "test": "yarn workspace @gristblocks/grist-bridge test",
-    "typecheck": "yarn workspace @gristblocks/grist-bridge typecheck",
-    "build": "yarn workspace @gristblocks/grist-bridge build"
+    "install:all": "yarn --cwd client install",
+    "test": "yarn --cwd client workspace @gristblocks/grist-bridge test",
+    "typecheck": "yarn --cwd client workspace @gristblocks/grist-bridge typecheck",
+    "build:bridge": "yarn --cwd client workspace @gristblocks/grist-bridge build",
+    "studio:dev": "yarn --cwd client workspace lowcoder dev:gristblocks-studio",
+    "studio:build": "yarn --cwd client workspace lowcoder build:gristblocks-studio"
   },
   "engines": {
     "node": ">=20"

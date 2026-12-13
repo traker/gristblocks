@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GristBlocks Studio — P5.2.3</title>
+  <!--
+    ⚠️ P5.7.3.B — SDK Grist.
+
+    Grist n'INJECTE PAS ce script dans l'iframe du widget : c'est au widget de
+    le charger. Sans lui, `window.grist` reste `undefined` et aucun échange
+    avec l'hôte n'est possible (constat P5.7.3.A).
+
+    Source identique à celle du Runtime (`gristblocks-runtime.html:8`) pour
+    éviter deux origines de vérité. En standalone, le SDK se charge sans hôte
+    et `window.grist` existe — c'est pourquoi l'INITIALISATION, elle, est
+    conditionnée à un contexte explicite (voir `gristHost.ts`).
+  -->
+  <script src="https://docs.getgrist.com/grist-plugin-api.js"></script>
+  <!--
+    ⚠️ PAGE DE VALIDATION C.2.B.1 — NE MODIFIE PAS la page réelle.
+    Installe un `docApi` FICTIF, EN MÉMOIRE, AVANT le montage de React
+    (`studioPage` capture `docApi` au montage). Rien ne sort du navigateur.
+  -->
+  <script>
+  (function () {
+    var KEY = '__fictif_tables__';
+    function charger() { try { return JSON.parse(sessionStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } }
+    function persister(t) { sessionStorage.setItem(KEY, JSON.stringify(t)); }
+    var etat = { tables: charger(), nextId: 1 };
+    window.__fictif = etat;
+    var docApi = {
+      getDocName: function () { return { name: 'Document FICTIF (validation)' }; },
+      listTables: function () { return Promise.resolve(Object.keys(etat.tables)); },
+      fetchTable: function (t) {
+        var rows = etat.tables[t] || [];
+        if (rows.length === 0) return Promise.resolve({ id: [] });
+        var cols = { id: rows.map(function (r) { return r.id; }) };
+        rows.forEach(function (r) { Object.keys(r).forEach(function (k) {
+          if (k !== 'id') { if (!cols[k]) cols[k] = []; cols[k].push(r[k]); } }); });
+        return Promise.resolve(cols);
+      },
+      applyUserActions: function (actions) {
+        var ret = [];
+        actions.forEach(function (a) {
+          var op = a[0], table = a[1], rowId = a[2], fields = a[3];
+          if (!etat.tables[table]) etat.tables[table] = [];
+          if (op === 'AddRecord') { var id = etat.nextId++; etat.tables[table].push(Object.assign({ id: id }, fields)); ret.push(id); }
+          else if (op === 'UpdateRecord') { var r = etat.tables[table].find(function (x) { return x.id === rowId; }); if (r) Object.assign(r, fields); ret.push(null); }
+          else if (op === 'RemoveRecord') {
+            var avant = etat.tables[table].length;
+            etat.tables[table] = etat.tables[table].filter(function (x) { return x.id !== rowId; });
+            if (etat.tables[table].length === avant) { throw new Error('RemoveRecord : ligne introuvable ' + rowId); }
+            ret.push(null);
+          }
+        });
+        persister(etat.tables);
+        return Promise.resolve({ retValues: ret });
+      },
+      getAccessToken: function () { return { token: 'fictif' }; }
+    };
+    window.grist = Object.assign({}, window.grist, { docApi: docApi });
+  })();
+  </script>
+</head>
+<body style="margin:0">
+  <div id="root"></div>
+  <script type="module" src="/src/gristblocks-studio/studioPage.tsx"></script>
+</body>
+</html>

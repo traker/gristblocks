@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GristBlocks Studio — P5.2.3</title>
+  <!--
+    ⚠️ P5.7.3.B — SDK Grist.
+
+    Grist n'INJECTE PAS ce script dans l'iframe du widget : c'est au widget de
+    le charger. Sans lui, `window.grist` reste `undefined` et aucun échange
+    avec l'hôte n'est possible (constat P5.7.3.A).
+
+    Source identique à celle du Runtime (`gristblocks-runtime.html:8`) pour
+    éviter deux origines de vérité. En standalone, le SDK se charge sans hôte
+    et `window.grist` existe — c'est pourquoi l'INITIALISATION, elle, est
+    conditionnée à un contexte explicite (voir `gristHost.ts`).
+  -->
+  <script src="https://docs.getgrist.com/grist-plugin-api.js"></script>
+</head>
+<body style="margin:0">
+  <div id="root"></div>
+  <script type="module" src="/src/gristblocks-studio/studioPage.tsx"></script>
+</body>
+</html>

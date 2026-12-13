@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "paths": {
+      "@lowcoder-ee/*": ["*"],
+      "@gristblocks/grist-bridge": ["../../grist-bridge/src/index.ts"],
+      "@gristblocks/grist-bridge/src/*": ["../../grist-bridge/src/*"],
+      "lowcoder-sdk": ["index.sdk"],
+      "*": ["*", "../../lowcoder-comps/src/*", "../../lowcoder-design/src/*"]
+    }
+  }
+}

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Sonde API Grist — P5.7.3.C</title>
+  <script src="https://docs.getgrist.com/grist-plugin-api.js"></script>
+</head>
+<body style="font-family:monospace;padding:12px">
+  <h3>Sonde API Grist (lecture seule)</h3>
+  <pre id="out">chargement…</pre>
+  <script>
+    const out = document.getElementById("out");
+    const lines = [];
+    const log = (label, v) => {
+      lines.push(label + " = " + (typeof v === "string" ? v : JSON.stringify(v)));
+      out.textContent = lines.join("\n");
+    };
+
+    (async () => {
+      log("grist", typeof window.grist);
+      if (!window.grist) { log("ERREUR", "SDK absent"); return; }
+
+      // 1. API disponibles
+      log("1.api", Object.keys(window.grist).sort());
+      log("1.docApi", window.grist.docApi ? Object.keys(window.grist.docApi).sort() : null);
+
+      // 2. Contexte : on demande l'acces complet
+      try { window.grist.ready({ requiredAccess: "full" }); log("2.ready", "emis"); }
+      catch (e) { log("2.ready", "LEVE " + e); }
+
+      // 3. fetchTable : structure BRUTE
+      try {
+        const t = await window.grist.docApi.fetchTable("Projects");
+        log("3.fetchTable.cles", Object.keys(t));
+        log("3.fetchTable.nb_colonnes", Object.keys(t).length);
+        // Forme exacte : colonne -> tableau ?
+        const premiere = Object.keys(t)[0];
+        log("3.premiere_cle", premiere);
+        log("3.est_tableau", Array.isArray(t[premiere]));
+        log("3.taille", Array.isArray(t[premiere]) ? t[premiere].length : "n/a");
+        // Un echantillon de 2 lignes, colonne par colonne
+        const ech = {};
+        for (const c of Object.keys(t).slice(0, 6)) {
+          ech[c] = Array.isArray(t[c]) ? t[c].slice(0, 2) : t[c];
+        }
+        log("3.echantillon", ech);
+        // Types presents ?
+        const types = {};
+        for (const c of Object.keys(t)) {
+          const v = Array.isArray(t[c]) ? t[c][0] : undefined;
+          types[c] = v === null ? "null" : typeof v;
+        }
+        log("3.types_premiere_ligne", types);
+      } catch (e) { log("3.fetchTable", "ERREUR " + e); }
+
+      // 4. fetchSelectedTable : si disponible
+      try {
+        if (typeof window.grist.fetchSelectedTable === "function") {
+          const s = await window.grist.fetchSelectedTable();
+          log("4.fetchSelectedTable.type", Array.isArray(s) ? "tableau" : typeof s);
+          log("4.taille", Array.isArray(s) ? s.length : "n/a");
+          log("4.premiere_ligne", Array.isArray(s) ? s[0] : s);
+        } else {
+          log("4.fetchSelectedTable", "ABSENT du SDK");
+        }
+      } catch (e) { log("4.fetchSelectedTable", "ERREUR " + e); }
+
+      // 5. mapColumnNames
+      log("5.mapColumnNames", typeof window.grist.mapColumnNames);
+
+      // 6. onRecord / onRecords
+      log("6.onRecord", typeof window.grist.onRecord);
+      log("6.onRecords", typeof window.grist.onRecords);
+
+      log("FIN", "ok");
+    })();
+  </script>
+</body>
+</html>
