@@ -117,18 +117,17 @@ concernent aussi le dépôt d'origine :
 - **Les composants d'interface** (`WritePanel`, `interfaceBar`, `runtimeBar`,
   `ConfirmDialog`) restent dans l'hôte tant qu'un paquet `studio` n'existe pas.
 
-### ⚠️ Licence — incohérence à trancher
+### Licence — AGPL-3.0, alignée sur Lowcoder
 
-Le `LICENSE` de ce dépôt est **Apache-2.0**. Le code extrait provient d'un fork
-de Lowcoder, distribué sous **AGPL-3.0**. Un travail dérivé d'AGPL ne peut pas
-être abaissé vers une licence plus permissive : le paquet porte donc
-`AGPL-3.0-only`, son propre `LICENSE` et un `NOTICE` qui l'explique.
+Le dépôt est passé en **AGPL-3.0** (décision du 13 décembre 2026), pour rester
+dans la lignée de Lowcoder, dont le code est dérivé. Le `LICENSE` racine est le
+texte AGPL-3.0 complet ; le `NOTICE` porte la mention de provenance et le rappel
+de l'obligation de mise à disposition du source pour un service réseau.
 
-Ce point demande une décision explicite : soit le dépôt passe globalement en
-AGPL-3.0, soit les modules repris sont réécrits indépendamment du fork. Rien
-n'a été modifié au `LICENSE` racine.
+Le paquet `packages/grist-bridge` est `AGPL-3.0-only` et embarque les deux
+fichiers, pour rester correct une fois extrait du dépôt.
 
-**Branche : `feat/p3-grist-bridge`, non poussée.**
+**Branche : `feat/p3-grist-bridge`, poussée le 13 décembre 2026.**
 
 ## Ce qui reste à réaliser dans le Studio
 

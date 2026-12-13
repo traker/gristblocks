@@ -1,0 +1,18 @@
+GristBlocks
+===========
+
+Copyright (C) 2026 les contributeurs de GristBlocks.
+
+Ce projet est distribué sous GNU Affero General Public License, version 3
+(voir LICENSE). Il contient du code dérivé de Lowcoder, également distribué
+sous AGPL-3.0 :
+
+    Lowcoder — https://github.com/lowcoder-org/lowcoder
+    Copyright (C) Lowcoder contributors — AGPL-3.0
+
+Le paquet `packages/grist-bridge` a été extrait de la branche de développement
+locale `gristblocks/p1-runtime-sync` d'un fork de Lowcoder 3.0.0, où il avait
+été écrit, testé et validé sur un document Grist réel.
+
+Conformément à l'AGPL-3.0, toute version modifiée utilisée pour fournir un
+service par réseau doit proposer le code source correspondant à ce service.
