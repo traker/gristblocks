@@ -129,6 +129,25 @@ fichiers, pour rester correct une fois extrait du dépôt.
 
 **Branche : `feat/p3-grist-bridge`, poussée le 13 décembre 2026.**
 
+### Étape 2 — le dépôt Lowcoder consomme le paquet (13 décembre 2026)
+
+La duplication temporaire est **terminée**. Dans le dépôt Lowcoder, les 27
+modules et leurs 18 suites ont été supprimés : le code n'existe plus qu'ici.
+
+| Point | Détail |
+|---|---|
+| Résolution | `tsconfig.paths.json` + la config Jest partagée pointent sur la **source** du paquet (aucun `dist/` à construire) |
+| Imports | 131 réécrits dans 79 fichiers, fusionnés en un seul import par fichier |
+| Sous-chemin | `@gristblocks/grist-bridge/src/*` pour les tests qui inspectent le code |
+| Vérifications | **54 suites / 1 257 tests** verts dans le dossier du Studio, `tsc` à la baseline exacte (15, aucune nouvelle), build du Studio OK |
+
+Trois suites ont dû s'adapter, et le sont pour de bonnes raisons : les exports
+d'un module ES sont en **lecture seule**, donc plus de réaffectation ni de
+`jest.spyOn` sur le garde. Le comptage passe par un `jest.mock` qui délègue à
+l'implémentation réelle, factorisé dans `testSupport/guardCalls.ts` — avec le
+piège `resetMocks` documenté (il effaçait la délégation et faisait passer onze
+tests au vert pour la mauvaise raison).
+
 ## Ce qui reste à réaliser dans le Studio
 
 Les capacités du démonstrateur Runtime ne doivent pas être confondues avec des fonctionnalités configurables dans le Studio :
