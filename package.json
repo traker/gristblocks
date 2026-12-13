@@ -1,0 +1,19 @@
+{
+  "name": "gristblocks",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Constructeur visuel d'interfaces métier pour Grist, sans serveur Lowcoder.",
+  "license": "AGPL-3.0-only",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "test": "yarn workspace @gristblocks/grist-bridge test",
+    "typecheck": "yarn workspace @gristblocks/grist-bridge typecheck",
+    "build": "yarn workspace @gristblocks/grist-bridge build"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

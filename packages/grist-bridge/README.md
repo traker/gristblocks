@@ -30,6 +30,29 @@ commande.
 | Liaison composant ↔ valeur | `compRead` |
 | Références et édition | `referenceResolver`, `editingCoordinator`, `paletteSearch` |
 
+## Installation
+
+Depuis un autre dépôt, en développement :
+
+```bash
+# dépendance réelle, déclarée — pas un alias de compilation
+yarn add "file:../gristblocks/packages/grist-bridge"
+
+# ou, une fois publié
+yarn add @gristblocks/grist-bridge
+```
+
+Le paquet expose deux points d'entrée :
+
+| Entrée | Contenu |
+|---|---|
+| `@gristblocks/grist-bridge` | l'API publique (`dist/`, types compris) |
+| `@gristblocks/grist-bridge/src/*` | les **sources** — réservé aux outils qui inspectent le code (tests qui comptent un appel, vérifient une absence) |
+
+> ⚠️ **Pourquoi les sources sont publiées** : trois suites du dépôt hôte lisent le
+> code du garde pour vérifier un invariant structurel. Sans `src/`, elles
+> devraient deviner un chemin sur le disque.
+
 ## Utilisation
 
 ```ts

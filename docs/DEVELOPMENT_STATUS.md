@@ -141,6 +141,26 @@ modules et leurs 18 suites ont été supprimés : le code n'existe plus qu'ici.
 | Sous-chemin | `@gristblocks/grist-bridge/src/*` pour les tests qui inspectent le code |
 | Vérifications | **54 suites / 1 257 tests** verts dans le dossier du Studio, `tsc` à la baseline exacte (15, aucune nouvelle), build du Studio OK |
 
+### Dépendance réelle, et non alias de compilation
+
+`gristblocks` est devenu un **monorepo** (racine `package.json`, workspaces
+`packages/*`), et le dépôt Lowcoder **déclare** la dépendance :
+
+```json
+"@gristblocks/grist-bridge": "file:../../../../gristblocks/packages/grist-bridge"
+```
+
+`yarn install` crée le lien dans `node_modules` et le `yarn.lock` enregistre la
+résolution (+10 lignes). Le paquet expose deux entrées : `@gristblocks/grist-bridge`
+(l'API publique, `dist/`) et `@gristblocks/grist-bridge/src/*` (les sources, pour
+les tests qui inspectent le code).
+
+> **Choix assumé** : en développement, TypeScript, Jest et Vite résolvent la
+> **source** du paquet (via `tsconfig.paths.json` et la config Jest partagée), donc
+> aucune étape de build n'est nécessaire et un test ne peut pas passer sur un `dist/`
+> périmé. La dépendance déclarée fait exister le lien, rend la publication possible
+> et donnerait la résolution standard si l'alias était retiré.
+
 Trois suites ont dû s'adapter, et le sont pour de bonnes raisons : les exports
 d'un module ES sont en **lecture seule**, donc plus de réaffectation ni de
 `jest.spyOn` sur le garde. Le comptage passe par un `jest.mock` qui délègue à
