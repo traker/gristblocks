@@ -1,106 +1,84 @@
-# Plan — autonomie par embarquement
+# Plan — dépôt autonome par fork du client
 
-**Révisé le 13 décembre 2026.** Décisions prises ce jour :
+**Révisé le 13 décembre 2026.** Décisions :
 
 - **pas de publication npm** ;
-- **GristBlocks ne doit plus avoir besoin de Lowcoder pour fonctionner** : on
-  embarque ce dont on a besoin.
+- **GristBlocks ne doit plus dépendre de Lowcoder pour fonctionner** ;
+- la base est un **fork du client Lowcoder** (`client/`), pas une extraction
+  fichier par fichier.
 
-Les chiffres **[M]** sont mesurés sur le dépôt Lowcoder local, pas estimés.
+## 1. Pourquoi le fork, et pas l'extraction [M]
 
-## 1. Ce que « embarquer » veut dire, en volume [M]
+L'extraction a été mesurée avant d'être écartée :
 
-Sous-ensemble nécessaire pour rendre le DSL : `rootComp` + 16 composants métier
-(`input`, `button`, `tableLite`, `text`, `toggleButton`, `dropdown`, `date`,
-`switch`, `numberInput`, `container`, `card`, `form`, `grid`, `divider`, `image`, `link`).
-
-| Étape de la mesure | Fichiers | Lignes |
+| Voie | Volume | Coût |
 |---|---|---|
-| Fermeture transitive brute | **543** | 124 965 |
-| Après retrait des zones « application » (`pages/`, `api/`, `redux/`, `i18n/`, `editorState`) | **313** | 58 695 |
-| Notre propre code, à côté (le pont) | 33 | 12 794 |
+| Extraction fichier par fichier | 543 fichiers / 124 965 lignes à la fermeture brute ; **313 / 58 695** après retrait des zones applicatives, au prix de **115 arêtes** à recâbler | semaines, et un fork déguisé |
+| **Fork du client** | **6 162 fichiers** importés d'un coup, **18 Mo** packés | une copie, puis on retire |
 
-⚠️ La fermeture brute embarque **toute l'application** (routes, client axios, redux,
-7 fichiers de locales). Elle est tirée par une dizaine d'arêtes précises :
+Le fork gagne : le client compile tel quel, aucune arête à recâbler, et
+l'autonomie est **immédiate**. Le prix est le maintien d'un fork — assumé.
 
-| Arête | Effet |
+## 2. Ce que le fork contient aujourd'hui [M]
+
+```
+client/                         fork du client Lowcoder 3.0.0 (source seul)
+  packages/lowcoder/            l'application + notre Studio (src/gristblocks-studio)
+  packages/grist-bridge/        notre pont Grist, en WORKSPACE (plus de dépendance externe)
+  packages/lowcoder-{core,design,comps,sdk,…}
+  config/, scripts/, yarn.lock, .yarnrc.yml
+```
+
+Écarts assumés avec l'amont, documentés dans `FORK.md` :
+
+| Écart | Raison |
 |---|---|
-| `comps/comps/rootComp.tsx` → `pages/editor/editorSkeletonView.tsx` | tire l'éditeur, puis l'app entière |
-| `comps/comps/appSettingsComp.tsx` → `redux/*`, `pages/setting/theme/*` | tire redux |
-| `comps/queries/queryComp.tsx` → `api/queryApi.ts` | tire axios + le client API |
-| `util/hooks.ts` → `redux/*`, `api/*` | tire redux et l'API depuis un utilitaire |
-| `util/commonUtils.ts` → `i18n/dayjsLocale` | tire les locales |
+| `packages/grist-bridge` ajouté | notre code, consommé en `workspace:*` |
+| cache Yarn **non** versionné | 292 Mo de zips contre 12 s d'installation avec réseau |
+| `dist-gristblocks*` ignorés ici | ne l'étaient que par le `.gitignore` du dépôt parent |
+| `@types/lodash` aligné sur une seule version | deux copies = deux identités de type = `hookComp.tsx` cassé |
 
-**115 arêtes** sont à recâbler pour obtenir les 313 fichiers ci-dessus — et c'est
-un plancher : il reste `styleControl` (3 311 lignes de constantes de style),
-`optionsControl`, `eventHandlerControl`, et `ecmascript.json` (complétion de code,
-utilisée par l'éditeur seulement).
+## 3. Vérifié dans le fork [M]
 
-## 2. Deux façons d'embarquer — la décision suivante
+| Contrôle | Résultat |
+|---|---|
+| `packages/grist-bridge` | **18 suites, 472 tests** |
+| Studio (`src/gristblocks-studio`) | **54 suites, 1 257 tests** |
+| `tsc --noEmit` | **15** erreurs, baseline inchangée |
+| Build du Studio | OK (1 min) |
 
-| | **A. Embarquer la source** | **B. Embarquer un artefact** |
+## 4. Paliers
+
+| # | Palier | Critère de sortie |
 |---|---|---|
-| Principe | copier les 313 fichiers dans `vendor/`, recâbler les 115 arêtes, compiler ici | builder un `runtime.js` autonome depuis Lowcoder, le committer |
-| Autonomie | **totale** : plus besoin de Lowcoder, ni pour fonctionner, ni pour maintenir | de **fonctionnement** seulement : chaque évolution des composants exige un rebuild depuis Lowcoder |
-| Coût | élevé (semaines) : faire compiler 59 k lignes hors de leur dépôt | faible (jours) |
-| Risque | divergence silencieuse avec l'amont ; maintenance du moteur | dépendance de maintenance masquée ; un rebuild oublié fige d'anciens composants |
-| AGPL | source disponible ici | **obligation de publier la source correspondante** du fork |
+| **F1** | **Élaguer le fork** : retirer ce qui n'est pas nécessaire au Studio et au runtime (SDK, CLI, démos, jeux d'icônes non utilisés) | build vert après chaque retrait, taille du fork et du bundle **mesurées** |
+| F2 | **Runtime** : `apps/runtime` dans le fork, rendu du DSL en lecture seule, sans éditeur | widget fonctionnel, taille mesurée et acceptée |
+| F3 | **Sortie des `gb*`** : `QueryDataProvider` (point d'inversion 4) | un `gb*` monté hors éditeur |
+| F4 | **Studio** : page autonome du fork (déjà le cas), puis découpage éventuel | Studio construit et servi depuis ce dépôt |
 
-**Recommandation : A**, mais par paliers **mesurés** — chaque palier doit réduire
-le volume ou la taille du bundle, sinon on arrête.
-
-Le levier sous-estimé : les composants importent leurs **vues de propriétés**
-(`styleControl`, `optionsControl`, `eventHandlerControl`) qui ne servent qu'à
-l'éditeur. Un mode « runtime » qui les remplace par des stubs (alias de build)
-peut retirer une grande partie des 59 k lignes — à mesurer avant tout copier.
-
-## 3. Paliers
-
-| # | Palier | Livrable | Critère de sortie | Ordre de grandeur |
-|---|---|---|---|---|
-| **V0** | **Mesure du mode runtime** | build d'une entrée runtime avec stubs des vues de propriétés | taille du bundle **mesurée**, avant toute copie | ½–1 j |
-| V1 | Embarquement du noyau | `vendor/lowcoder/` avec `comps` + `util` compilant ici, arêtes recâblées | `tsc` et build verts **sans** le dépôt Lowcoder | 1–2 sem. |
-| V2 | Entrée runtime | `apps/runtime` : rendu du DSL, sélection, sans éditeur | widget fonctionnel, taille acceptée | 3–5 j |
-| V3 | Sortie des composants `gb*` | `QueryDataProvider` (point d'inversion 4) | un `gb*` monté sans éditeur | 2–3 j |
-| V4 | Studio autonome | `PropertyView`, `BottomSidebar`, redux/i18n remplacés | le Studio tourne sans Lowcoder | à cadrer — c'est le gros morceau |
-
-⚠️ **Deux niveaux d'autonomie à ne pas confondre :**
-
-- le **runtime** (ce qui tourne dans Grist) : autonome après V2 ;
-- le **Studio** (l'auteur) : autonome après V4, et c'est là que se trouve
-  l'essentiel du travail — le Studio est aujourd'hui une page de l'application
-  Lowcoder, avec son store, ses panneaux et son i18n.
-
-Le runtime est le chemin critique (c'est le produit livré) ; le Studio peut rester
-dans Lowcoder tant qu'il y fonctionne.
-
-## 4. Règles de conduite du chantier
-
-1. **Aucun fichier embarqué n'est modifié sans être noté** : un `VENDOR.md` liste
-   les écarts assumés avec l'amont. Sans ça, la prochaine mise à jour est un
-   cauchemar.
-2. **Licence** : AGPL-3.0, avec la mention Lowcoder. Si l'artefact (option B) est
-   choisi, la source correspondante doit être publiée.
-3. **Mesurer avant de copier** : chaque palier commence par une mesure, pas par
-   une copie.
-4. **Ne pas casser ce qui marche** : le Studio actuel continue de fonctionner
-   pendant tout le chantier ; aucune bascule avant que V2 soit vert.
+F1 est le premier chantier : chaque retrait se **mesure** (`du`, taille du
+bundle) et se **vérifie** (tests + build). Aucun retrait « au jugé ».
 
 ## 5. Dette suivie
 
 | # | Dette | Politique |
 |---|---|---|
-| D1 | 12 erreurs `tsc` dans l'hôte (dont 4 dans `dslStore.ts`) | réduire, jamais ajouter |
-| D2 | Import par baril → tous les modules chargés | sous-chemins **si** V0 le justifie |
-| D3 | 4 suites de garde restent dans l'hôte | assumé : intégration sur de vrais composants |
-| D4 | Dépendance `file:` (pas de npm) | **assumée** : les deux dépôts vivent côte à côte ; documenté |
-| D5 | `apps/runtime-poc` (PoC du 8 nov.) | supprimé du disque, conservé sur la branche `p1/runtime-poc` |
+| D1 | 15 erreurs `tsc` (dont 4 dans `dslStore.ts`) | réduire, jamais ajouter |
+| D2 | Import par baril du paquet | sous-chemins si le bundle runtime le justifie |
+| D3 | 4 suites de garde dans l'hôte | assumé : intégration sur de vrais composants |
+| D4 | Fork à maintenir | `FORK.md` liste les écarts ; mise à jour upstream à cadrer quand elle aura lieu |
+| D5 | `apps/runtime-poc` (PoC du 8 nov.) | supprimé du disque, conservé sur `p1/runtime-poc` |
 
 ## 6. Prochaine action
 
-**V0 — mesurer le mode runtime.** Concrètement : une entrée qui importe `rootComp`
-et les 16 composants, avec les vues de propriétés remplacées par des stubs, build
-Vite, **une taille**. C'est une demi-journée et ça décide de la faisabilité de
-tout le reste : si le bundle tombe sous 3 Mo, V1 est un chantier de copie ; s'il
-reste à 10 Mo, la liste blanche est encore trop large et il faut la réduire avant
-de copier quoi que ce soit.
+**F1 — élaguer.** Première cible mesurable : le jeu d'icônes
+(`packages/lowcoder-design/src/icons`, **35 Mo, 4 101 fichiers**). Savoir quels
+jeux sont réellement importés (`remix` 12 Mo, `v2` 17 Mo, `flags` 5,7 Mo) donne
+un gain immédiat sans toucher au comportement — et c'est un retrait vérifiable
+par le build.
+
+Puis les paquets manifestement inutiles au produit : `lowcoder-cli`,
+`lowcoder-cli-template-typescript`, `lowcoder-plugin-demo`,
+`lowcoder-sdk-webpack-bundle`.
+
+⚠️ Chaque retrait : `yarn install` → tests → build. Pas de lot de 10 retraits.
