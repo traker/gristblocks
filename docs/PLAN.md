@@ -1,93 +1,106 @@
-# Plan de la suite
+# Plan — autonomie par embarquement
 
-**Rédigé le 13 décembre 2026**, après la publication du pont Grist (`packages/grist-bridge`).
-Les chiffres marqués **[M]** sont mesurés ; les estimations en jours sont des ordres de grandeur.
+**Révisé le 13 décembre 2026.** Décisions prises ce jour :
 
-## Où en est le projet [M]
+- **pas de publication npm** ;
+- **GristBlocks ne doit plus avoir besoin de Lowcoder pour fonctionner** : on
+  embarque ce dont on a besoin.
 
-| Élément | État |
-|---|---|
-| `packages/grist-bridge` | 27 modules, **472 tests**, `tsc` 0, publié sur `feat/p3-grist-bridge` |
-| Dépôt Lowcoder | consomme le paquet par **dépendance `file:`** ; les 27 copies sont supprimées |
-| Doublons | **zéro** : une seule implémentation |
-| Suites côté hôte | 54 suites / **1 257 tests**, `tsc` à la baseline (12 erreurs) |
-| Bundle du Studio | **13,1 Mo** (dont ~1,1 Mo d'`eslint4b`, 1,4 Mo de `flowchart-elk` en chunks séparés) |
+Les chiffres **[M]** sont mesurés sur le dépôt Lowcoder local, pas estimés.
 
-## Phase 1 — Consolider la scission (≈ 1–1,5 j)
+## 1. Ce que « embarquer » veut dire, en volume [M]
 
-| Tâche | Livrable | Critère de sortie |
+Sous-ensemble nécessaire pour rendre le DSL : `rootComp` + 16 composants métier
+(`input`, `button`, `tableLite`, `text`, `toggleButton`, `dropdown`, `date`,
+`switch`, `numberInput`, `container`, `card`, `form`, `grid`, `divider`, `image`, `link`).
+
+| Étape de la mesure | Fichiers | Lignes |
 |---|---|---|
-| 1.1 Revue et fusion de la PR #1 | `main` contient le paquet | CI verte sur `main` |
-| 1.2 Rendre la dépendance reproductible | tag `grist-bridge-v0.1.0` + publication (npm ou release GitHub) | un clone neuf s'installe sans checkout voisin |
-| 1.3 Corriger la documentation | `PRODUCT_VISION.md` / `DEVELOPMENT_STATUS.md` disent que le code n'est pas publié | plus aucune affirmation périmée |
+| Fermeture transitive brute | **543** | 124 965 |
+| Après retrait des zones « application » (`pages/`, `api/`, `redux/`, `i18n/`, `editorState`) | **313** | 58 695 |
+| Notre propre code, à côté (le pont) | 33 | 12 794 |
 
-⚠️ **Décision requise (1.2)** : npm public, ou release GitHub avec tarball ? Sans l'un des
-deux, la dépendance `file:../../../../gristblocks` suppose deux dépôts côte à côte — donc
-un environnement de développement précis, pas une installation reproductible.
+⚠️ La fermeture brute embarque **toute l'application** (routes, client axios, redux,
+7 fichiers de locales). Elle est tirée par une dizaine d'arêtes précises :
 
-## Phase 2 — Sortir les composants (≈ 2–3 j) — *bloque la phase 3*
-
-Aujourd'hui un composant `gb*` lit les données de Query par
-`useContext(EditorContext).queryCompInfoList()` : impossible de le monter hors de l'éditeur.
-
-| Tâche | Contenu |
+| Arête | Effet |
 |---|---|
-| 2.1 | Définir le contrat `QueryDataProvider` : `(queryName) => snapshot` + abonnement |
-| 2.2 | Implémenter l'adaptateur de l'éditeur sur ce contrat |
-| 2.3 | Faire consommer le provider par `gb*` et `inputBinding` |
-| 2.4 | Test : un `gb*` monté **hors éditeur**, alimenté par un faux provider |
+| `comps/comps/rootComp.tsx` → `pages/editor/editorSkeletonView.tsx` | tire l'éditeur, puis l'app entière |
+| `comps/comps/appSettingsComp.tsx` → `redux/*`, `pages/setting/theme/*` | tire redux |
+| `comps/queries/queryComp.tsx` → `api/queryApi.ts` | tire axios + le client API |
+| `util/hooks.ts` → `redux/*`, `api/*` | tire redux et l'API depuis un utilitaire |
+| `util/commonUtils.ts` → `i18n/dayjsLocale` | tire les locales |
 
-**Critère de sortie** : plus aucun `useContext(EditorContext)` hors du futur `packages/studio`.
-C'est ce qui débloque la fois 3 *et* la phase 4.
+**115 arêtes** sont à recâbler pour obtenir les 313 fichiers ci-dessus — et c'est
+un plancher : il reste `styleControl` (3 311 lignes de constantes de style),
+`optionsControl`, `eventHandlerControl`, et `ecmascript.json` (complétion de code,
+utilisée par l'éditeur seulement).
 
-## Phase 3 — Le runtime (≈ 3–5 j) — **cible à mesurer avant d'être promise**
+## 2. Deux façons d'embarquer — la décision suivante
 
-⚠️ **Le « < 2 Mo » de l'état des lieux est une hypothèse, pas un résultat.**
+| | **A. Embarquer la source** | **B. Embarquer un artefact** |
+|---|---|---|
+| Principe | copier les 313 fichiers dans `vendor/`, recâbler les 115 arêtes, compiler ici | builder un `runtime.js` autonome depuis Lowcoder, le committer |
+| Autonomie | **totale** : plus besoin de Lowcoder, ni pour fonctionner, ni pour maintenir | de **fonctionnement** seulement : chaque évolution des composants exige un rebuild depuis Lowcoder |
+| Coût | élevé (semaines) : faire compiler 59 k lignes hors de leur dépôt | faible (jours) |
+| Risque | divergence silencieuse avec l'amont ; maintenance du moteur | dépendance de maintenance masquée ; un rebuild oublié fige d'anciens composants |
+| AGPL | source disponible ici | **obligation de publier la source correspondante** du fork |
 
-| Fait mesuré | Conséquence |
-|---|---|
-| Le registre Lowcoder contient **111** composants (`uiCompMap`) | le runtime en embarquera une partie |
-| La garde autorise **73** types (4 + 30 présentation + 21 formulaire + 12 conteneurs + 6 natifs) | un registre « autorisé » ne réduit que de 34 % |
-| Chunks lourds déjà séparés : `eslint4b` 1,1 Mo, `flowchart-elk` 1,4 Mo | le poids restant est surtout antd + les composants |
+**Recommandation : A**, mais par paliers **mesurés** — chaque palier doit réduire
+le volume ou la taille du bundle, sinon on arrête.
 
-| Tâche | Contenu |
-|---|---|
-| **3.0** | **Spike de mesure (½ j)** : entrée minimale, registre réduit à ~25 composants métier, build, **taille réelle**. Aucun engagement avant ce chiffre |
-| 3.1 | Registre de runtime paramétrable : `registerRuntimeComps([...])` (point d'inversion 1) |
-| 3.2 | `apps/runtime` : rendu du DSL en lecture seule + sélection, sans éditeur, sans redux/i18n |
-| 3.3 | Fixer la cible d'après 3.0. **Le levier est la liste blanche**, pas le bundler |
+Le levier sous-estimé : les composants importent leurs **vues de propriétés**
+(`styleControl`, `optionsControl`, `eventHandlerControl`) qui ne servent qu'à
+l'éditeur. Un mode « runtime » qui les remplace par des stubs (alias de build)
+peut retirer une grande partie des 59 k lignes — à mesurer avant tout copier.
 
-**Critère de sortie** : un widget affiche une interface et une sélection, avec une taille
-mesurée et **acceptée explicitement** — pas une promesse.
+## 3. Paliers
 
-## Phase 4 — Le Studio (postérieur)
+| # | Palier | Livrable | Critère de sortie | Ordre de grandeur |
+|---|---|---|---|---|
+| **V0** | **Mesure du mode runtime** | build d'une entrée runtime avec stubs des vues de propriétés | taille du bundle **mesurée**, avant toute copie | ½–1 j |
+| V1 | Embarquement du noyau | `vendor/lowcoder/` avec `comps` + `util` compilant ici, arêtes recâblées | `tsc` et build verts **sans** le dépôt Lowcoder | 1–2 sem. |
+| V2 | Entrée runtime | `apps/runtime` : rendu du DSL, sélection, sans éditeur | widget fonctionnel, taille acceptée | 3–5 j |
+| V3 | Sortie des composants `gb*` | `QueryDataProvider` (point d'inversion 4) | un `gb*` monté sans éditeur | 2–3 j |
+| V4 | Studio autonome | `PropertyView`, `BottomSidebar`, redux/i18n remplacés | le Studio tourne sans Lowcoder | à cadrer — c'est le gros morceau |
 
-| Tâche | Contenu |
-|---|---|
-| 4.1 | `packages/studio` : `WritePanel`, `interfaceBar`, `runtimeBar`, `ConfirmDialog` + 2 hooks |
-| 4.2 | **Décision** : dépendre d'un fork pinné du sous-ensemble éditeur Lowcoder, ou réimplémenter `PropertyView`/`BottomSidebar` |
+⚠️ **Deux niveaux d'autonomie à ne pas confondre :**
 
-## Dette suivie
+- le **runtime** (ce qui tourne dans Grist) : autonome après V2 ;
+- le **Studio** (l'auteur) : autonome après V4, et c'est là que se trouve
+  l'essentiel du travail — le Studio est aujourd'hui une page de l'application
+  Lowcoder, avec son store, ses panneaux et son i18n.
+
+Le runtime est le chemin critique (c'est le produit livré) ; le Studio peut rester
+dans Lowcoder tant qu'il y fonctionne.
+
+## 4. Règles de conduite du chantier
+
+1. **Aucun fichier embarqué n'est modifié sans être noté** : un `VENDOR.md` liste
+   les écarts assumés avec l'amont. Sans ça, la prochaine mise à jour est un
+   cauchemar.
+2. **Licence** : AGPL-3.0, avec la mention Lowcoder. Si l'artefact (option B) est
+   choisi, la source correspondante doit être publiée.
+3. **Mesurer avant de copier** : chaque palier commence par une mesure, pas par
+   une copie.
+4. **Ne pas casser ce qui marche** : le Studio actuel continue de fonctionner
+   pendant tout le chantier ; aucune bascule avant que V2 soit vert.
+
+## 5. Dette suivie
 
 | # | Dette | Politique |
 |---|---|---|
-| D1 | 12 erreurs `tsc` dans l'hôte (dont 4 dans `dslStore.ts`) | réduire, jamais ajouter ; elles sont documentées |
-| D2 | Import par baril → tous les modules chargés | sous-chemins **si** le spike 3.0 le justifie |
-| D3 | 4 suites de garde restent dans l'hôte | assumé : elles testent l'intégration sur de vrais composants |
-| D4 | Dépendance `file:` | supprimée par 1.2 |
+| D1 | 12 erreurs `tsc` dans l'hôte (dont 4 dans `dslStore.ts`) | réduire, jamais ajouter |
+| D2 | Import par baril → tous les modules chargés | sous-chemins **si** V0 le justifie |
+| D3 | 4 suites de garde restent dans l'hôte | assumé : intégration sur de vrais composants |
+| D4 | Dépendance `file:` (pas de npm) | **assumée** : les deux dépôts vivent côte à côte ; documenté |
+| D5 | `apps/runtime-poc` (PoC du 8 nov.) | supprimé du disque, conservé sur la branche `p1/runtime-poc` |
 
-## Décisions à prendre
+## 6. Prochaine action
 
-1. **Publication du paquet** (npm public / release GitHub) — conditionne 1.2.
-2. **Liste blanche du runtime** : quels composants un widget métier doit-il offrir ?
-   C'est *la* variable qui fixe la taille ; elle engage le produit, pas la technique.
-3. **Studio** : fork pinné ou réimplémentation des panneaux d'édition.
-
-## Ordre recommandé
-
-`1.1` (fusion) → **`3.0` (spike, ½ j)** → décisions → `2.x` → `3.1`–`3.3` → `4.x`
-
-Le spike passe **avant** la phase 2 : il coûte une demi-journée et il évite d'investir
-trois jours dans une sortie de composants dont le débouché (le runtime) ne tiendrait pas
-sa cible. Si la mesure dit 5 Mo, on révise la cible ou la liste blanche **avant** d'écrire
-le runtime.
+**V0 — mesurer le mode runtime.** Concrètement : une entrée qui importe `rootComp`
+et les 16 composants, avec les vues de propriétés remplacées par des stubs, build
+Vite, **une taille**. C'est une demi-journée et ça décide de la faisabilité de
+tout le reste : si le bundle tombe sous 3 Mo, V1 est un chantier de copie ; s'il
+reste à 10 Mo, la liste blanche est encore trop large et il faut la réduire avant
+de copier quoi que ce soit.
