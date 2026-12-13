@@ -83,6 +83,53 @@ Le Studio et le Runtime ont des responsabilités distinctes. Le démonstrateur d
 - **Validation locale : 29 tests / 6 suites réussis, build réussi, `git diff --check` propre.**
 - **Commit local : `641a948f8f0e3800e903c70a7f03aaeef2456f67`**, branche `gristblocks/p1-runtime-sync`, **non poussé** au moment du compte rendu.
 
+## P3 — le pont Grist devient du code publié (13 décembre 2026)
+
+Première publication de code dans ce dépôt : `packages/grist-bridge`.
+
+Extraction de 27 modules autonomes depuis la branche de développement local
+`gristblocks/p1-runtime-sync` (dépôt Lowcoder). Ces modules avaient été écrits et
+validés là-bas ; ils ne dépendent **ni de Lowcoder, ni de React, ni du DOM**.
+
+| Contrôle | Résultat |
+|---|---|
+| Tests | **18 suites, 472 tests**, 0 échec, dans ce dépôt, sans aucun alias vers Lowcoder |
+| Typecheck (`tsc --noEmit`, strict) | **0 erreur** |
+| Build | `dist/` produit ; `require()` expose 128 fonctions et 46 types |
+| Dépendances de production | `lodash` uniquement |
+
+Trois corrections ont été rendues nécessaires par l'extraction, et elles
+concernent aussi le dépôt d'origine :
+
+- un alias de type **circulaire** (`CompSchema`) que TypeScript refusait depuis
+  toujours (`TS2456`) — il faisait partie des erreurs de la baseline du dépôt
+  Lowcoder, où il passait inaperçu au milieu de seize autres ;
+- la conséquence de cette erreur : deux branches de la garde n'étaient **pas
+  vérifiées du tout** (le type fautif retombait sur `any`), ce que la correction a
+  révélé.
+
+### Ce qui n'est pas publié, et pourquoi
+
+- **Quatre suites de tests restent dans le dépôt Lowcoder** (`dslGuard`,
+  `onEventGuard`, `interfacesStore`, `interfacesWrite`) : elles exercent la garde
+  sur de vrais composants Lowcoder. Les porter ici suppose l'inversion du point 4
+  (`QueryDataProvider`), qui n'est pas faite.
+- **Les composants d'interface** (`WritePanel`, `interfaceBar`, `runtimeBar`,
+  `ConfirmDialog`) restent dans l'hôte tant qu'un paquet `studio` n'existe pas.
+
+### ⚠️ Licence — incohérence à trancher
+
+Le `LICENSE` de ce dépôt est **Apache-2.0**. Le code extrait provient d'un fork
+de Lowcoder, distribué sous **AGPL-3.0**. Un travail dérivé d'AGPL ne peut pas
+être abaissé vers une licence plus permissive : le paquet porte donc
+`AGPL-3.0-only`, son propre `LICENSE` et un `NOTICE` qui l'explique.
+
+Ce point demande une décision explicite : soit le dépôt passe globalement en
+AGPL-3.0, soit les modules repris sont réécrits indépendamment du fork. Rien
+n'a été modifié au `LICENSE` racine.
+
+**Branche : `feat/p3-grist-bridge`, non poussée.**
+
 ## Ce qui reste à réaliser dans le Studio
 
 Les capacités du démonstrateur Runtime ne doivent pas être confondues avec des fonctionnalités configurables dans le Studio :

@@ -1,0 +1,16 @@
+@gristblocks/grist-bridge
+=======================
+
+Ce paquet est distribué sous GNU Affero General Public License v3.0 (voir LICENSE).
+
+Provenance : il est extrait de la branche de développement `gristblocks/p1-runtime-sync`
+du dépôt Lowcoder (fork de Lowcoder 3.0.0, AGPL-3.0), où ces modules ont été écrits,
+testés et validés sur un document Grist réel.
+
+La licence AGPL s'applique parce que ce code provient d'un projet sous AGPL et qu'il
+est destiné à fonctionner avec lui. Elle ne peut pas être abaissée vers une licence
+plus permissive (Apache-2.0, MIT) pour un travail dérivé — un tel changement relève
+d'une décision juridique, pas d'une préférence.
+
+Le dépôt `traker/gristblocks` porte par ailleurs un LICENSE Apache-2.0 : cette
+incohérence est signalée et non résolue ici.
