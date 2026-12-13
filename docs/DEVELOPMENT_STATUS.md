@@ -168,6 +168,23 @@ l'implémentation réelle, factorisé dans `testSupport/guardCalls.ts` — avec 
 piège `resetMocks` documenté (il effaçait la délégation et faisait passer onze
 tests au vert pour la mauvaise raison).
 
+## Où vit l'ancien PoC runtime
+
+Le prototype de runtime du 8 novembre (`apps/runtime-poc/` : page Vite, DSL
+d'exemple, fixture `maintenance-control`, essai de widget Grist) **n'est pas sur
+`main`**. Il reste sur la branche `p1/runtime-poc`, poussée :
+
+```bash
+git checkout p1/runtime-poc -- apps/runtime-poc
+```
+
+Il a été retiré du disque de développement le 13 décembre 2026 : il n'y restait
+qu'un `package-lock.json` et 51 Mo de `node_modules`, **sans `package.json`**
+celui-ci étant versionné sur l'autre branche. Aucun contenu n'a été perdu.
+
+Le Studio actuel (P5) et le paquet `packages/grist-bridge` (P3) le remplacent :
+le PoC chargeait un DSL figé, le Studio l'édite et le persiste dans Grist.
+
 ## Ce qui reste à réaliser dans le Studio
 
 Les capacités du démonstrateur Runtime ne doivent pas être confondues avec des fonctionnalités configurables dans le Studio :
