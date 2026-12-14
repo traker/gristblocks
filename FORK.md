@@ -57,6 +57,26 @@ BPMN/JSON/texte riche, chat, réunions, iframe, `custom`, `module`…).
 type autorisé n'est pas enregistré (un DSL valide que rien n'affiche) ou si un
 composant enregistré n'est pas autorisé (du poids pour rien).
 
+### Les 43 composants retirés (pour les remettre un jour)
+
+`chart`, `basicChart`, `candleStickChart`, `graphChart`, `sankeyChart`,
+`sunburstChart`, `themeriverChart`, `treeChart`, `openLayersGeoMap`,
+`chartsGeoMap`, `modal`, `drawer`, `toast`, `floatingButton`, `sharingcomponent`,
+`videocomponent`, `meeting`, `avatar`, `avatarGroup`, `comment`, `mention`,
+`chatController`, `chatBox`, `jsonSchemaForm`, `jsonEditor`, `richTextEditor`,
+`controlButton`, `kanban`, `hillchart`, `bpmnEditor`, `file`, `audio`, `video`,
+`jsonLottie`, `icon`, `imageEditor`, `scanner`, `tour`, `turnstileCaptcha`,
+`chat`, `iframe`, `custom`, `module`
+
+Chacun se remet en deux gestes : son entrée dans `uiCompMap` (le code du
+composant est toujours dans `comps/comps/`, rien n'a été supprimé) et son type
+dans la liste `ALLOWED_*` correspondante. Le test `registryPolicy` valide les
+deux d'un coup.
+
+⚠️ `custom` et `module` sont hors liste blanche par **décision de sécurité** :
+ils exécutent du code ou chargent un module distant. Les remettre demande de
+rouvrir ce choix, pas seulement d'ajouter deux lignes.
+
 ### Ajouter un composant
 
 1. l'ajouter à la bonne liste `ALLOWED_*` dans `grist-bridge/src/dslGuard.ts` ;
