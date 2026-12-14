@@ -80,10 +80,20 @@ describe("interfaceSession — capacités du garde", () => {
     });
   });
 
-  it("⚠️ `?demo=1` : standalone strict — ni expressions ni queries", () => {
+  /**
+   * ⚠️ MISE À JOUR 14/12 — `?demo=1` n'exclut plus les QUERIES.
+   *
+   * Le standalone « strict » refusait le DSL de départ du Studio, qui déclare
+   * une Query `grist` (`currentTable`, P5.8.2) pour proposer `selectedRecord` à
+   * l'autocomplétion : le Studio refusait son propre point de départ (page
+   * blanche, mesurée). La capacité ne borne que la PRÉSENCE des Queries, dont
+   * le contenu reste borné par `querySchema` — elle n'a donc pas à varier avec
+   * le mode. Les EXPRESSIONS, elles, restent fermées.
+   */
+  it("`?demo=1` : standalone — expressions fermées, queries admises", () => {
     expect(deriveGuardCapabilities("?demo=1")).toEqual({
       allowExpressionsIn: false,
-      allowQueriesIn: false,
+      allowQueriesIn: true,
     });
   });
 

@@ -80,7 +80,24 @@ export function deriveGuardCapabilities(search?: string): DslGuardOptions {
   const demo = urlFlag(query, URL_KEYS.demo);
   return {
     allowExpressionsIn: experimental,
-    allowQueriesIn: !demo || experimental || urlFlag(query, URL_KEYS.pilotQuery),
+    /*
+      ⚠️ `allowQueriesIn` est TOUJOURS vrai ici — et ce n'est pas un
+      affaiblissement.
+
+      La capacité ne borne que la PRÉSENCE des Queries ; leurs types restent
+      bornés par `querySchema` (aucun JavaScript, aucun SQL) et les expressions
+      par `allowExpressionsIn`.
+
+      La condition précédente (`!demo || …`) rendait le mode autonome
+      INUTILISABLE : `?demo=1` refusait le DSL de départ du Studio, qui déclare
+      une Query `grist` (`currentTable`, P5.8.2) pour proposer `selectedRecord`
+      à l'autocomplétion. Mesuré : `$.queries : « queries » n'est pas autorisé`,
+      page blanche.
+
+      Conséquence assumée : `demo` n'influe plus que sur le contrat widget
+      (`isWidgetContext`), pas sur la capacité des Queries.
+    */
+    allowQueriesIn: true,
   };
 }
 

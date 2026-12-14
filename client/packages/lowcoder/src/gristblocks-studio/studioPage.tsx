@@ -1710,7 +1710,18 @@ function StudioPage() {
       explicite.
     */
     const widgetContext = isWidgetPilotEnabled();
-    const allowQueriesIn = experimental || widgetContext;
+    /*
+      ⚠️ On lit la capacité DÉRIVÉE, on ne la recalcule pas.
+
+      Ce calcul local (`experimental || widgetContext`) contredisait
+      `deriveGuardCapabilities` : en autonome (`?demo=1`), il rendait `false`
+      alors que le DSL de départ du Studio contient une Query `grist`. Le
+      Studio refusait donc son propre point de départ — page blanche, mesurée.
+
+      Une seule source de vérité : `deriveGuardCapabilities` (mémorisé plus
+      haut). Toute évolution de la politique se fait là-bas.
+    */
+    const allowQueriesIn = guardCapabilities.allowQueriesIn ?? true;
     // P5.7.5.C — le contrat widget suppose un `docApi` réel : un marqueur
     // sans SDK utilisable retombe sur le chemin standalone (jamais d'écriture).
     const widgetReady = widgetContext && docApi != null;
@@ -1724,6 +1735,21 @@ function StudioPage() {
           ? PILOT_EXPRESSION_DSL
           : emptyStudioDsl;
 
+      /*
+        ⚠️ EN AUTONOME, la capacité « queries » est TOUJOURS accordée : le DSL de
+        départ est le nôtre.
+
+        `emptyStudioDsl` déclare une Query `grist` (`currentTable`, P5.8.2) pour
+        que `selectedRecord` soit proposé par l'autocomplétion. Avec
+        `allowQueriesIn = experimental || widgetContext`, le mode autonome
+        (`?demo=1`, ni l'un ni l'autre) refusait donc son **propre** DSL de
+        départ — mesuré : `$.queries : « queries » n'est pas autorisé`.
+
+        Ce n'est pas un affaiblissement : la capacité ne borne que la présence
+        des Queries, dont les types restent bornés par `querySchema` (aucun
+        JavaScript, aucun SQL). Les expressions, elles, restent soumises à
+        `allowExpressionsIn`.
+      */
       const next = createStudioStore(initialDsl, {
         // ⚠️ Le pilote contient `{{ demoUsers.data[0].name }}` : il exige
         // l'option, qui n'est vraie QUE sur activation explicite par URL.

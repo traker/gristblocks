@@ -191,12 +191,28 @@ describe("tempStates — non-régression du garde", () => {
    * EXPÉRIMENTAL, qui est la garantie équivalente : un document ordinaire ne
    * peut toujours pas déclarer de Query.
    */
-  test("`queries` reste REFUSÉ sans `allowQueriesIn`", () => {
-    // ⚠️ MISE À JOUR P5.7.3.D2.A — le message a changé : les capacités
-    // « queries » et « expressions » sont désormais distinctes. La garantie
-    // est la même : un DSL ordinaire ne peut pas déclarer de Query.
-    expect(() => assertDslAllowed({ ...dslWith(undefined), queries: [] })).toThrow(
-      /pas autorisé/
-    );
+  test("une Query DÉCLARÉE reste REFUSÉE sans `allowQueriesIn`", () => {
+    // ⚠️ MISE À JOUR P5.7.3.D2.A — les capacités « queries » et
+    // « expressions » sont distinctes. La garantie est la même : un DSL
+    // ordinaire ne peut pas déclarer de Query.
+    expect(() =>
+      assertDslAllowed({
+        ...dslWith(undefined),
+        queries: [{ compType: "grist", name: "q", id: "q1", comp: {} }],
+      })
+    ).toThrow(/pas autorisé/);
+  });
+
+  test("⭐ un conteneur `queries` VIDE est accepté sans la capacité", () => {
+    /*
+      Le comp racine natif produit `queries: []` sur TOUT DSL, même sans Query.
+      Refuser ce conteneur rendait inutilisable un DSL que le moteur vient de
+      produire : mesuré en navigateur, le Studio en mode autonome refusait son
+      propre DSL de départ (`$.queries : « queries » n'est pas autorisé`).
+
+      Un conteneur vide n'accorde rien : la capacité ne borne que ce qui
+      EXÉCUTE, ce que le test précédent continue de vérifier.
+    */
+    expect(() => assertDslAllowed({ ...dslWith(undefined), queries: [] })).not.toThrow();
   });
 });

@@ -632,6 +632,13 @@ test("R4 — le drapeau n'altère PAS l'identité « widget »", async () => {
   const sans = deriveGuardCapabilities("");
   expect(avec.allowQueriesIn).toBe(true);
   expect(sans.allowQueriesIn).toBe(true);
+  /*
+    ⚠️ `?demo=1` n'y change RIEN (corrigé le 14/12) : la condition
+    `!demo || …` rendait le mode autonome inutilisable, puisqu'il refusait le
+    DSL de départ du Studio — qui contient une Query `grist`. La capacité ne
+    borne que la présence des Queries, pas leur contenu (voir `querySchema`).
+  */
+  expect(deriveGuardCapabilities("?demo=1").allowQueriesIn).toBe(true);
   expect(avec.allowExpressionsIn).toBe(true);
   expect(sans.allowExpressionsIn).toBe(false);
 });

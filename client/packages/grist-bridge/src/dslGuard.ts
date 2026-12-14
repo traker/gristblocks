@@ -2971,6 +2971,18 @@ function checkQueries(value: unknown, options?: DslGuardOptions): void {
     exécutables, les configurations non autorisées et les champs inconnus.
   */
   if (!options?.allowQueriesIn) {
+    /*
+      ⚠️ Un conteneur VIDE n'accorde rien.
+
+      Le comp racine natif produit `queries: []` sur tout DSL, même sans la
+      moindre Query. Refuser ce conteneur rendait inutilisable un DSL que le
+      moteur vient lui-même de produire — mesuré : le Studio en mode autonome
+      (`?demo=1`) refusait son propre DSL de départ.
+
+      La capacité ne borne donc que ce qui EXÉCUTE : dès qu'une Query est
+      présente, `allowQueriesIn` redevient exigé.
+    */
+    if (Array.isArray(value) && value.length === 0) return;
     throw new DslGuardError(
       "« queries » n'est pas autorisé dans ce contexte",
       "$.queries"
