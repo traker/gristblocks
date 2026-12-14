@@ -1,9 +1,0 @@
-@gristblocks/grist-bridge
-=======================
-
-GNU Affero General Public License v3.0 (voir LICENSE). Le texte complet et les
-mentions de provenance sont à la racine du dépôt (LICENSE et NOTICE).
-
-Ce paquet est extrait de la branche de développement `gristblocks/p1-runtime-sync`
-d'un fork de Lowcoder 3.0.0 (AGPL-3.0), où il a été écrit, testé et validé sur un
-document Grist réel.
