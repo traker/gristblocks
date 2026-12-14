@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GristBlocks</title>
+  <!--
+    ⚠️ Grist n'injecte PAS le SDK dans l'iframe du widget : c'est à la page de le
+    charger. Sans lui, `window.grist` reste indéfini et rien ne peut être lu.
+  -->
+  <script src="https://docs.getgrist.com/grist-plugin-api.js"></script>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/gristblocks-widget.tsx"></script>
+</body>
+</html>
