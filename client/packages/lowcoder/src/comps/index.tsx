@@ -6,47 +6,35 @@ import { trans } from "i18n";
 import { remoteComp } from "./comps/remoteComp/remoteComp";
 import {
   registerComp,
-  type UICompManifest,
   type UICompType,
+  type UICompManifest,
 } from "./uiCompRegistry";
 import { RemoteCompInfo } from "types/remoteComp";
 
 import {
-  AvatarCompIcon,
-  AvatarGroupCompIcon,
   AudioCompIcon,
   ButtonCompIcon,
-  IconButtonCompIcon,
   CardCompIcon,
   CalendarCompIcon,
   CarouselCompIcon,
   CascaderCompIcon,
-  ChartCompIcon,
   CheckboxCompIcon,
   ColorPickerCompIcon,
   CollapsibleContainerCompIcon,
   ColumnLayoutCompIcon,
   ContainerCompIcon,
-  CustomCompIcon,
   DateCompIcon,
   DateRangeCompIcon,
   DividerCompIcon,
-  DrawerCompIcon,
   DropdownCompIcon,
   FileViewerCompIcon,
-  FloatingButtonCompIcon,
   FormCompIcon,
   GridCompIcon,
-  IFrameCompIcon,
   ImageCompIcon,
-  ImageEditorCompIcon,
   InputCompIcon,
-  JsonEditorCompIcon,
   JsonExplorerCompIcon,
-  JsonFormCompIcon,
   LinkCompIcon,
   ListViewCompIcon,
-  ModalCompIcon,
   MultiSelectCompIcon,
   NavComIcon,
   NumberInputCompIcon,
@@ -57,8 +45,6 @@ import {
   RadioCompIcon,
   RangeSliderCompIcon,
   RatingCompIcon,
-  RichTextEditorCompIcon,
-  ScannerCompIcon,
   SegmentedCompIcon,
   SelectCompIcon,
   SignatureCompIcon,
@@ -75,51 +61,30 @@ import {
   TransferCompIcon,
   TreeDisplayCompIcon,
   TreeSelectCompIcon,
-  UploadCompIcon,
   VideoCompIcon,
-  VideoMeetingRoomCompIcon,
-  VideoCameraStreamCompIcon,
-  VideoScreenshareCompIcon,
   TimeLineCompIcon,
-  LottieAnimationCompIcon,
-  CommentCompIcon,
-  MentionCompIcon,
   AutoCompleteCompIcon,
   ResponsiveLayoutCompIcon,
   SplitLayoutCompIcon,
   MermaidCompIcon,
-  IconCompIcon,
   PageLayoutCompIcon,
   FloatingTextCompIcon,
-  TourCompIcon,
   StepCompIcon,
   ShapesCompIcon,
   TagsCompIcon,
-  CandlestickChartCompIcon,
   FunnelChartCompIcon,
   HeatmapChartCompIcon,
   GaugeChartCompIcon,
   RadarChartCompIcon,
-  SankeyChartCompIcon,
-  SunburstChartCompIcon,
-  ThemeriverChartCompIcon,
-  TreeChartCompIcon,
   TreemapChartCompIcon,
-  BPMNEditorCompIcon,
-  GeoMapChartsCompIcon,
-  GeoMapLayersCompIcon,
-  HillchartCompIcon,
-  TurnstileCaptchaCompIcon,
   PivotTableCompIcon,
-  GraphChartCompIcon,
   GanttCompIcon,
-  KanbanCompIcon,
   PieChartCompIcon,
   BarChartCompIcon,
   LineChartCompIcon,
   ScatterChartCompIcon
 } from "lowcoder-design";
-import { ModuleComp } from "./comps/moduleComp/moduleComp";
+import {} from "./comps/moduleComp/moduleComp";
 import { TableComp } from "./comps/tableComp/tableComp";
 import { defaultTableData } from "./comps/tableComp/mockTableComp";
 import { defaultTableData as defaultTableLiteData } from "./comps/tableLiteComp/mockTableComp";
@@ -132,17 +97,17 @@ import { SelectComp } from "./comps/selectInputComp/selectComp";
 import { InputComp } from "./comps/textInputComp/inputComp";
 import { TextAreaComp } from "./comps/textInputComp/textAreaComp";
 import { AutoCompleteComp } from "./comps/autoCompleteComp/autoCompleteComp";
-import { AvatarComp } from "./comps/avatar";
-import { AvatarGroupComp } from "./comps/avatarGroup";
+import {} from "./comps/avatar";
+import {} from "./comps/avatarGroup";
 import { DropdownComp } from "./comps/buttonComp/dropdownComp";
-import { FloatButtonComp } from "./comps/buttonComp/floatButtonComp";
+import {} from "./comps/buttonComp/floatButtonComp";
 import { LinkComp } from "./comps/buttonComp/linkComp";
-import { ScannerComp } from "./comps/buttonComp/scannerComp";
+import {} from "./comps/buttonComp/scannerComp";
 import { ToggleButtonComp } from "./comps/buttonComp/toggleButtonComp";
 import { CarouselComp } from "./comps/carouselComp";
-import { CommentComp } from "./comps/commentComp/commentComp";
+import {} from "./comps/commentComp/commentComp";
 import { CardComp } from "./comps/containerComp/cardComp";
-import { CustomComp } from "./comps/customComp/customComp";
+import {} from "./comps/customComp/customComp";
 import { DatePickerComp, DateRangeComp } from "./comps/dateComp/dateComp";
 import { TimePickerComp, TimeRangeComp } from "./comps/dateComp/timeComp";
 import { DividerComp } from "./comps/dividerComp";
@@ -169,21 +134,21 @@ import {
 import { GbMermaidComp } from "./comps/gbMermaidComp";
 import { GbAttachmentsComp } from "./comps/gbAttachmentsComp";
 import { GbAudioComp, GbVideoComp } from "./comps/gbMediaComps";
-import { FileComp } from "./comps/fileComp/fileComp";
-import { FileViewerComp } from "./comps/fileViewerComp";
+import {} from "./comps/fileComp/fileComp";
+import {} from "./comps/fileViewerComp";
 import { defaultFormData, FormComp } from "./comps/formComp/formComp";
-import { IconComp } from "./comps/iconComp";
-import { IFrameComp } from "./comps/iframeComp";
+import {} from "./comps/iconComp";
+import {} from "./comps/iframeComp";
 import { ImageComp } from "./comps/imageComp";
-import { JsonEditorComp } from "./comps/jsonComp/jsonEditorComp";
+import {} from "./comps/jsonComp/jsonEditorComp";
 import { JsonExplorerComp } from "./comps/jsonComp/jsonExplorerComp";
-import { JsonLottieComp } from "./comps/jsonComp/jsonLottieComp";
-import { JsonSchemaFormComp } from "./comps/jsonSchemaFormComp/jsonSchemaFormComp";
+import {} from "./comps/jsonComp/jsonLottieComp";
+import {} from "./comps/jsonSchemaFormComp/jsonSchemaFormComp";
 import { ListViewComp, GridComp, defaultListViewData, defaultGridData } from "./comps/listViewComp";
-import { AudioComp } from "./comps/mediaComp/audioComp";
+import {} from "./comps/mediaComp/audioComp";
 import { ColorPickerComp } from "./comps/mediaComp/colorPickerComp";
-import { VideoComp } from "./comps/mediaComp/videoComp";
-import { ControlButton } from "./comps/meetingComp/controlButton";
+import {} from "./comps/mediaComp/videoComp";
+import {} from "./comps/meetingComp/controlButton";
 import { NavComp } from "./comps/navComp/navComp";
 import { NumberInputComp } from "./comps/numberInputComp/numberInputComp";
 import { RangeSliderComp } from "./comps/numberInputComp/rangeSliderComp";
@@ -194,7 +159,7 @@ import { ProgressComp } from "./comps/progressComp";
 import { QRCodeComp } from "./comps/qrCodeComp";
 import { RatingComp } from "./comps/ratingComp";
 import { ResponsiveLayoutComp } from "./comps/responsiveLayout";
-import { RichTextEditorComp } from "./comps/richTextEditorComp";
+import {} from "./comps/richTextEditorComp";
 import { CascaderWithDefault } from "./comps/selectInputComp/cascaderComp";
 import { CheckboxComp } from "./comps/selectInputComp/checkboxComp";
 import { MultiSelectComp } from "./comps/selectInputComp/multiSelectComp";
@@ -205,22 +170,22 @@ import { ShapeComp } from "./comps/shapeComp/shapeComp";
 import { SignatureComp } from "./comps/signatureComp";
 import { SplitLayoutComp } from "./comps/splitLayout";
 import { SwitchComp } from "./comps/switchComp";
-import { MentionComp } from "./comps/textInputComp/mentionComp";
+import {} from "./comps/textInputComp/mentionComp";
 import { PasswordComp } from "./comps/textInputComp/passwordComp";
 import { TimeLineComp } from "./comps/timelineComp/timelineComp";
 import { TimerComp } from "./comps/timerComp";
-import { TourComp } from "./comps/tourComp/tourComp";
+import {} from "./comps/tourComp/tourComp";
 import { transferComp } from "./comps/transferComp";
 import { TreeComp } from "./comps/treeComp/treeComp";
 import { TreeSelectComp } from "./comps/treeComp/treeSelectComp";
-import { DrawerComp } from "./hooks/drawerComp";
-import { ModalComp } from "./hooks/modalComp";
-import { ToastComp } from "./hooks/toastComp";
+import {} from "./hooks/drawerComp";
+import {} from "./hooks/modalComp";
+import {} from "./hooks/toastComp";
 import { defaultCollapsibleContainerData } from "./comps/containerComp/collapsibleContainerComp";
 import { ContainerComp as FloatTextContainerComp } from "./comps/containerComp/textContainerComp";
-import { ChatComp } from "./comps/chatComp";
-import { ChatControllerComp } from "./hooks/chatControllerComp";
-import { ChatBoxComp } from "./comps/chatBoxComponent";
+import {} from "./comps/chatComp";
+import {} from "./hooks/chatControllerComp";
+import {} from "./comps/chatBoxComponent";
 import { MultiTagsComp } from "./comps/tagsComp/tagsCompView";
 
 type Registry = {
@@ -238,33 +203,7 @@ export var uiCompMap: Registry = {
   // Dashboards
 
   // charts
-  chart: {
-    name: trans("uiComp.chartCompName"),
-    enName: "Chart",
-    description: trans("uiComp.chartCompDesc"),
-    categories: ["legacy"],
-    icon: ChartCompIcon,
-    comp: remoteComp({ ...builtInRemoteComps, compName: "chart" }),
-    keywords: trans("uiComp.chartCompKeywords"),
-    layoutInfo: {
-      w: 12,
-      h: 40,
-    },
-  },
 
-  basicChart: {
-    name: trans("uiComp.basicChartCompName"),
-    enName: "Basic Chart",
-    description: trans("uiComp.basicChartCompDesc"),
-    categories: ["legacy"],
-    icon: ChartCompIcon,
-    comp: remoteComp({ ...builtInRemoteComps, compName: "basicChart" }),
-    keywords: trans("uiComp.basicChartCompKeywords"),
-    layoutInfo: {
-      w: 12,
-      h: 40,
-    },
-  },
 
   barChart: {
     name: trans("uiComp.barChartCompName"),
@@ -325,19 +264,6 @@ export var uiCompMap: Registry = {
     },
   },
 
-  candleStickChart: {
-    name: trans("uiComp.candleStickChartCompName"),
-    enName: "Gauge Chart",
-    description: trans("uiComp.candleStickChartCompDesc"),
-    categories: ["dashboards"],
-    icon: CandlestickChartCompIcon,
-    keywords: trans("uiComp.candleStickChartCompKeywords"),
-    comp: remoteComp({ ...builtInRemoteComps, compName: "candleStickChart" }),
-    layoutInfo: {
-      w: 12,
-      h: 40,
-    },
-  },
   funnelChart: {
     name: trans("uiComp.funnelChartCompName"),
     enName: "Funnel Chart",
@@ -359,19 +285,6 @@ export var uiCompMap: Registry = {
     icon: GaugeChartCompIcon,
     keywords: trans("uiComp.gaugeChartCompKeywords"),
     comp: GbGaugeChartComp,
-    layoutInfo: {
-      w: 12,
-      h: 40,
-    },
-  },
-  graphChart: {
-    name: trans("uiComp.graphChartCompName"),
-    enName: "Graph Chart",
-    description: trans("uiComp.graphChartCompDesc"),
-    categories: ["dashboards"],
-    icon: GraphChartCompIcon,
-    keywords: trans("uiComp.graphChartCompKeywords"),
-    comp: remoteComp({ ...builtInRemoteComps, compName: "graphChart" }),
     layoutInfo: {
       w: 12,
       h: 40,
@@ -403,58 +316,6 @@ export var uiCompMap: Registry = {
       h: 40,
     },
   },
-  sankeyChart: {
-    name: trans("uiComp.sankeyChartCompName"),
-    enName: "Funnel Chart",
-    description: trans("uiComp.sankeyChartCompDesc"),
-    categories: ["dashboards"],
-    icon: SankeyChartCompIcon,
-    keywords: trans("uiComp.sankeyChartCompKeywords"),
-    comp: remoteComp({ ...builtInRemoteComps, compName: "sankeyChart" }),
-    layoutInfo: {
-      w: 12,
-      h: 40,
-    },
-  },
-  sunburstChart: {
-    name: trans("uiComp.sunburstChartCompName"),
-    enName: "Sunburst Chart",
-    description: trans("uiComp.sunburstChartCompDesc"),
-    categories: ["dashboards"],
-    icon: SunburstChartCompIcon,
-    keywords: trans("uiComp.sunburstChartCompKeywords"),
-    comp: remoteComp({ ...builtInRemoteComps, compName: "sunburstChart" }),
-    layoutInfo: {
-      w: 12,
-      h: 40,
-    },
-  },
-  themeriverChart: {
-    name: trans("uiComp.themeriverChartCompName"),
-    enName: "Theme River Chart",
-    description: trans("uiComp.themeriverChartCompDesc"),
-    categories: ["dashboards"],
-    icon: ThemeriverChartCompIcon,
-    keywords: trans("uiComp.themeriverChartCompKeywords"),
-    comp: remoteComp({ ...builtInRemoteComps, compName: "themeriverChart" }),
-    layoutInfo: {
-      w: 12,
-      h: 40,
-    },
-  },
-  treeChart: {
-    name: trans("uiComp.treeChartCompName"),
-    enName: "Tree Chart",
-    description: trans("uiComp.treeChartCompDesc"),
-    categories: ["dashboards"],
-    icon: TreeChartCompIcon,
-    keywords: trans("uiComp.treeChartCompKeywords"),
-    comp: remoteComp({ ...builtInRemoteComps, compName: "treeChart" }),
-    layoutInfo: {
-      w: 12,
-      h: 40,
-    },
-  },
   treemapChart: {
     name: trans("uiComp.treemapChartCompName"),
     enName: "Treemap Chart",
@@ -471,38 +332,6 @@ export var uiCompMap: Registry = {
 
   // GeoMap
 
-  openLayersGeoMap: {
-    name: trans("uiComp.openLayersGeoMapCompName"),
-    enName: "OpenLayersGeoMap",
-    description: trans("uiComp.openLayersGeoMapCompDesc"),
-    categories: ["dashboards"],
-    icon: GeoMapLayersCompIcon,
-    keywords: trans("uiComp.openLayersGeoMapCompKeywords"),
-    comp: remoteComp({
-      compName: "geo",
-      packageName: "lowcoder-comp-geo",
-      source: "npm",
-      isRemote: true,
-    }),
-    compName: "lowcoder-comp-geo",
-    layoutInfo: {
-      w: 12,
-      h: 50,
-    },
-  },
-  chartsGeoMap: {
-    name: trans("uiComp.chartsGeoMapCompName"),
-    enName: "GeoMap",
-    description: trans("uiComp.chartsGeoMapCompDesc"),
-    categories: ["dashboards"],
-    icon: GeoMapChartsCompIcon,
-    keywords: trans("uiComp.chartsGeoMapCompKeywords"),
-    comp: remoteComp({ ...builtInRemoteComps, compName: "chartsGeoMap" }),
-    layoutInfo: {
-      w: 19,
-      h: 60,
-    },
-  },
 
   table: {
     name: trans("uiComp.tableCompName"),
@@ -776,38 +605,6 @@ export var uiCompMap: Registry = {
       h: 5,
     },
   },
-  modal: {
-    name: trans("uiComp.modalCompName"),
-    enName: "Modal",
-    icon: ModalCompIcon,
-    description: trans("uiComp.modalCompDesc"),
-    categories: ["layout"],
-    keywords: trans("uiComp.modalCompKeywords"),
-    comp: ModalComp,
-    withoutLoading: true,
-    isContainer: true,
-  },
-  drawer: {
-    name: trans("uiComp.drawerCompName"),
-    enName: "Drawer",
-    description: trans("uiComp.drawerCompDesc"),
-    categories: ["layout"],
-    icon: DrawerCompIcon,
-    keywords: trans("uiComp.drawerCompKeywords"),
-    comp: DrawerComp,
-    withoutLoading: true,
-    isContainer: true,
-  },
-  toast: {
-    name: trans("uiComp.toastCompName"),
-    enName: "Toast",
-    description: trans("uiComp.toastCompDesc"),
-    categories: ["layout"],
-    icon: CommentCompIcon,
-    keywords: trans("uiComp.toastCompKeywords"),
-    comp: ToastComp,
-    withoutLoading: true,
-  },
   divider: {
     name: trans("uiComp.dividerCompName"),
     enName: "Divider",
@@ -873,20 +670,6 @@ export var uiCompMap: Registry = {
       h: 5,
     },
   },
-  floatingButton: {
-    name: trans("uiComp.floatButtonCompName"),
-    enName: "floatingButton",
-    description: trans("uiComp.floatButtonCompDesc"),
-    categories: ["layout"],
-    icon: FloatingButtonCompIcon,
-    keywords: trans("uiComp.floatButtonCompKeywords"),
-    comp: FloatButtonComp,
-    layoutInfo: {
-      w: 1,
-      h: 1,
-    },
-    withoutLoading: true,
-  },
 
   // Scheduling
 
@@ -919,121 +702,12 @@ export var uiCompMap: Registry = {
 
   // Meeting & Collaboration
 
-  sharingcomponent: {
-    name: trans("meeting.sharingCompName"),
-    enName: "Sharing",
-    description: trans("meeting.sharingCompName"),
-    categories: ["collaboration"],
-    icon: VideoScreenshareCompIcon,
-    keywords: trans("meeting.meetingCompKeywords"),
-    comp: remoteComp({ ...builtInRemoteComps, compName: "meetingSharing" }),
-    withoutLoading: true,
-    layoutInfo: {
-      w: 12,
-      h: 50,
-    },
-  },
-  videocomponent: {
-    name: trans("meeting.videoCompName"),
-    enName: "Video",
-    description: trans("meeting.videoCompName"),
-    categories: ["collaboration"],
-    icon: VideoCameraStreamCompIcon,
-    keywords: trans("meeting.meetingCompKeywords"),
-    comp: remoteComp({ ...builtInRemoteComps, compName: "meetingStream" }),
-    withoutLoading: true,
-    layoutInfo: {
-      w: 6,
-      h: 32,
-    },
-  },
-  meeting: {
-    name: trans("meeting.meetingCompName"),
-    enName: "Drawer",
-    comp: remoteComp({ ...builtInRemoteComps, compName: "meetingController" }),
-    description: trans("meeting.meetingCompDesc"),
-    categories: ["collaboration"],
-    icon: VideoMeetingRoomCompIcon,
-    keywords: trans("meeting.meetingCompKeywords"),
-    withoutLoading: true,
-  },
 
   // added by Mousheng
-  avatar: {
-    name: trans("uiComp.avatarCompName"),
-    enName: "avatar",
-    description: trans("uiComp.avatarCompDesc"),
-    categories: ["collaboration"],
-    icon: AvatarCompIcon,
-    keywords: trans("uiComp.avatarCompKeywords"),
-    comp: AvatarComp,
-    layoutInfo: {
-      w: 6,
-      h: 6,
-    },
-  },
 
-  avatarGroup: {
-    name: trans("uiComp.avatarGroupCompName"),
-    enName: "avatarGroup",
-    icon: AvatarGroupCompIcon,
-    description: trans("uiComp.avatarGroupCompDesc"),
-    categories: ["collaboration"],
-    keywords: trans("uiComp.avatarGroupCompKeywords"),
-    comp: AvatarGroupComp,
-    withoutLoading: true,
-    layoutInfo: {
-      w: 6,
-      h: 6,
-    },
-  },
 
-  comment: {
-    name: trans("uiComp.commentCompName"),
-    enName: "comment",
-    description: trans("uiComp.commentCompDesc"),
-    categories: ["collaboration"],
-    icon: CommentCompIcon,
-    keywords: trans("uiComp.commentCompKeywords"),
-    comp: CommentComp,
-    layoutInfo: {
-      w: 12,
-      h: 55,
-    },
-  },
-  mention: {
-    name: trans("uiComp.mentionCompName"),
-    enName: "mention",
-    description: trans("uiComp.mentionCompDesc"),
-    categories: ["collaboration"],
-    icon: MentionCompIcon,
-    keywords: trans("uiComp.mentionCompKeywords"),
-    comp: MentionComp,
-  },
 
-  chatController: {
-    name: "Chat Controller",
-    enName: "Chat Controller",
-    description: "Real-time chat controller for presence, typing indicators, and shared room state via Hocuspocus/Yjs. Pair with Chat Box and your own data queries.",
-    categories: ["collaboration"],
-    icon: CommentCompIcon,
-    keywords: "chatbox,chat,controller,signal,realtime,presence,typing,hocuspocus,yjs",
-    comp: ChatControllerComp,
-  },
 
-  chatBox: {
-    name: "Chat Box",
-    enName: "Chat Box",
-    description: "Chat UI component that displays messages from any data source, fires send events, and shows typing indicators from Chat Controller",
-    categories: ["collaboration"],
-    icon: CommentCompIcon,
-    keywords: "chatbox,chat,conversation,messaging",
-    comp: ChatBoxComp,
-    layoutInfo: {
-      w: 12,
-      h: 24,
-    },
-  },
 
   // Forms
 
@@ -1055,32 +729,6 @@ export var uiCompMap: Registry = {
     },
     defaultDataFn: defaultFormData,
   },
-  jsonSchemaForm: {
-    name: trans("uiComp.jsonSchemaFormCompName"),
-    enName: "JSON Schema Form",
-    description: trans("uiComp.jsonSchemaFormCompDesc"),
-    categories: ["forms"],
-    icon: JsonFormCompIcon,
-    keywords: trans("uiComp.jsonSchemaFormCompKeywords"),
-    comp: JsonSchemaFormComp,
-    layoutInfo: {
-      w: 12,
-      h: 50,
-    },
-  },
-  jsonEditor: {
-    name: trans("uiComp.jsonEditorCompName"),
-    enName: "JSON Editor",
-    description: trans("uiComp.jsonEditorCompDesc"),
-    categories: ["forms"],
-    icon: JsonEditorCompIcon,
-    keywords: trans("uiComp.jsonEditorCompKeywords"),
-    comp: JsonEditorComp,
-    layoutInfo: {
-      w: 12,
-      h: 50,
-    },
-  },
   jsonExplorer: {
     name: trans("uiComp.jsonExplorerCompName"),
     enName: "JSON Explorer",
@@ -1089,19 +737,6 @@ export var uiCompMap: Registry = {
     icon: JsonExplorerCompIcon,
     keywords: trans("uiComp.jsonExplorerCompKeywords"),
     comp: JsonExplorerComp,
-    layoutInfo: {
-      w: 12,
-      h: 50,
-    },
-  },
-  richTextEditor: {
-    name: trans("uiComp.richTextEditorCompName"),
-    enName: "Rich Text Editor",
-    categories: ["forms"],
-    description: trans("uiComp.richTextEditorCompDesc"),
-    icon: RichTextEditorCompIcon,
-    keywords: trans("uiComp.richTextEditorCompKeywords"),
-    comp: RichTextEditorComp,
     layoutInfo: {
       w: 12,
       h: 50,
@@ -1310,20 +945,6 @@ export var uiCompMap: Registry = {
     },
     withoutLoading: true,
   },
-  controlButton: {
-    name: trans("uiComp.meetingControlCompName"),
-    enName: "Controls",
-    description: trans("uiComp.meetingCompDesc"),
-    categories: ["forms", "collaboration"],
-    icon: IconButtonCompIcon,
-    keywords: trans("uiComp.meetingCompKeywords"),
-    comp: ControlButton,
-    withoutLoading: true,
-    layoutInfo: {
-      w: 3,
-      h: 6,
-    },
-  },
   dropdown: {
     name: trans("uiComp.dropdownCompName"),
     enName: "Dropdown",
@@ -1394,64 +1015,7 @@ export var uiCompMap: Registry = {
     },
   },
 
-  kanban: {
-    name: trans("uiComp.kanbanCompName"),
-    enName: "Kanban",
-    description: trans("uiComp.kanbanCompDesc"),
-    categories: ["projectmanagement"],
-    icon: KanbanCompIcon,
-    keywords: trans("uiComp.kanbanCompKeywords"),
-    comp: remoteComp({
-      compName: "kanban",
-      packageName: "lowcoder-comp-kanban",
-      source: "npm",
-      isRemote: true,
-    }),
-    compName: "lowcoder-comp-kanban",
-    layoutInfo: {
-      w: 20,
-      h: 60,
-    },
-  },
 
-  hillchart: {
-    name: trans("uiComp.hillchartCompName"),
-    enName: "Hillchart",
-    description: trans("uiComp.hillchartCompDesc"),
-    categories: ["projectmanagement"],
-    icon: HillchartCompIcon,
-    keywords: trans("uiComp.hillchartCompKeywords"),
-    comp: remoteComp({
-      compName: "hillcharts",
-      packageName: "lowcoder-comp-hillcharts",
-      source: "npm",
-      isRemote: true,
-    }),
-    compName: "lowcoder-comp-hillcharts",
-    layoutInfo: {
-      w: 12,
-      h: 50,
-    },
-  },
-  bpmnEditor: {
-    name: trans("uiComp.bpmnEditorCompName"),
-    enName: "BPMN Editor",
-    description: trans("uiComp.bpmnEditorCompDesc"),
-    categories: ["projectmanagement", "documents"],
-    icon: BPMNEditorCompIcon,
-    keywords: trans("uiComp.bpmnEditorCompKeywords"),
-    comp: remoteComp({
-      compName: "bpmn",
-      packageName: "lowcoder-comp-bpmn-io",
-      source: "npm",
-      isRemote: true,
-    }),
-    compName: "lowcoder-comp-bpmn-io",
-    layoutInfo: {
-      w: 19,
-      h: 60,
-    },
-  },
   progress: {
     name: trans("uiComp.progressCompName"),
     enName: "Progress",
@@ -1481,19 +1045,6 @@ export var uiCompMap: Registry = {
 
   // Document handling
 
-  file: {
-    name: trans("uiComp.fileUploadCompName"),
-    enName: "File Upload",
-    description: trans("uiComp.fileUploadCompDesc"),
-    categories: ["documents"],
-    icon: UploadCompIcon,
-    keywords: trans("uiComp.fileUploadCompKeywords"),
-    comp: FileComp,
-    layoutInfo: {
-      w: 6,
-      h: 5,
-    },
-  },
   fileViewer: {
     name: trans("uiComp.fileViewerCompName"),
     enName: "File Viewer",
@@ -1537,32 +1088,6 @@ export var uiCompMap: Registry = {
       h: 40,
     },
   },
-  audio: {
-    name: trans("uiComp.audioCompName"),
-    enName: "Audio",
-    description: trans("uiComp.audioCompDesc"),
-    categories: ["multimedia"],
-    icon: AudioCompIcon,
-    keywords: trans("uiComp.audioCompKeywords"),
-    comp: AudioComp,
-    layoutInfo: {
-      w: 6,
-      h: 5,
-    },
-  },
-  video: {
-    name: trans("uiComp.videoCompName"),
-    enName: "Video",
-    description: trans("uiComp.videoCompDesc"),
-    categories: ["multimedia"],
-    icon: VideoCompIcon,
-    keywords: trans("uiComp.videoCompKeywords"),
-    comp: VideoComp,
-    layoutInfo: {
-      w: 12,
-      h: 40,
-    },
-  },
 
   shape: {
     name: trans("uiComp.shapeCompName"),
@@ -1578,45 +1103,6 @@ export var uiCompMap: Registry = {
     },
   },
 
-  jsonLottie: {
-    name: trans("uiComp.jsonLottieCompName"),
-    enName: "Lottie Animation",
-    description: trans("uiComp.jsonLottieCompDesc"),
-    categories: ["multimedia"],
-    icon: LottieAnimationCompIcon,
-    keywords: trans("uiComp.jsonLottieCompKeywords"),
-    comp: JsonLottieComp,
-    layoutInfo: {
-      w: 12,
-      h: 40,
-    },
-  },
-  icon: {
-    name: trans("uiComp.iconCompName"),
-    enName: "icon",
-    description: trans("uiComp.iconCompDesc"),
-    categories: ["multimedia"],
-    icon: IconCompIcon,
-    keywords: trans("uiComp.iconCompKeywords"),
-    comp: IconComp,
-    layoutInfo: {
-      w: 2,
-      h: 10,
-    },
-  },
-  imageEditor: {
-    name: trans("uiComp.imageEditorCompName"),
-    enName: "Image Editor",
-    comp: remoteComp({ ...builtInRemoteComps, compName: "imageEditor" }),
-    description: trans("uiComp.imageEditorCompDesc"),
-    categories: ["multimedia"],
-    icon: ImageEditorCompIcon,
-    keywords: trans("uiComp.imageEditorCompKeywords"),
-    layoutInfo: {
-      w: 12,
-      h: 40,
-    },
-  },
 
   // added by Mousheng
   colorPicker: {
@@ -1644,19 +1130,6 @@ export var uiCompMap: Registry = {
       h: 32,
     },
   },
-  scanner: {
-    name: trans("uiComp.scannerCompName"),
-    enName: "Scanner",
-    description: trans("uiComp.scannerCompDesc"),
-    categories: ["itemHandling"],
-    icon: ScannerCompIcon,
-    keywords: trans("uiComp.scannerCompKeywords"),
-    comp: ScannerComp,
-    layoutInfo: {
-      w: 6,
-      h: 5,
-    },
-  },
   signature: {
     name: trans("uiComp.signatureCompName"),
     enName: "Signature",
@@ -1681,19 +1154,6 @@ export var uiCompMap: Registry = {
     layoutInfo: {
       w: 6,
       h: 5,
-    },
-  },
-  tour: {
-    name: trans("uiComp.tourCompName"),
-    enName: "Tour",
-    description: trans("uiComp.tourCompDesc"),
-    categories: ["multimedia", "itemHandling"],
-    icon: TourCompIcon,
-    keywords: trans("uiComp.tourCompKeywords"),
-    comp: TourComp,
-    layoutInfo: {
-      w: 1,
-      h: 1,
     },
   },
   multiSelect: {
@@ -1748,80 +1208,9 @@ export var uiCompMap: Registry = {
       h: 50,
     },
   },
-  turnstileCaptcha: {
-    name: trans("uiComp.turnstileCaptchaCompName"),
-    enName: "Cloudflare Turnstile",
-    description: trans("uiComp.turnstileCaptchaCompDesc"),
-    categories: ["itemHandling"],
-    icon: TurnstileCaptchaCompIcon,
-    keywords: trans("uiComp.turnstileCaptchaCompKeywords"),
-    comp: remoteComp({
-      compName: "cloudflareTurnstile",
-      packageName: "lowcoder-comp-cf-turnstile",
-      source: "npm",
-      isRemote: true,
-    }),
-    compName: "lowcoder-comp-cf-turnstile",
-    layoutInfo: {
-      w: 8,
-      h: 20,
-    },
-  },
-  chat: {
-    name: trans("uiComp.chatCompName"),
-    enName: "AI Chat", 
-    description: trans("uiComp.chatCompDesc"),
-    categories: ["collaboration"],
-    icon: CommentCompIcon, // Use existing icon for now
-    keywords: trans("uiComp.chatCompKeywords"),
-    comp: ChatComp,
-    layoutInfo: {
-      w: 12,
-      h: 20,
-    },
-  },
 
   // Integration
 
-  iframe: {
-    name: trans("uiComp.iframeCompName"),
-    enName: "IFrame",
-    description: trans("uiComp.iframeCompDesc"),
-    icon: IFrameCompIcon,
-    categories: ["integration"],
-    keywords: trans("uiComp.iframeCompKeywords"),
-    comp: IFrameComp,
-    layoutInfo: {
-      w: 12,
-      h: 40,
-    },
-  },
-  custom: {
-    name: trans("uiComp.customCompName"),
-    enName: "Custom Component",
-    description: trans("uiComp.customCompDesc"),
-    icon: CustomCompIcon,
-    categories: ["integration"],
-    keywords: trans("uiComp.customCompKeywords"),
-    comp: CustomComp,
-    layoutInfo: {
-      w: 12,
-      h: 40,
-    },
-  },
-  module: {
-    name: trans("uiComp.moduleCompName"),
-    enName: "Module",
-    icon: CustomCompIcon,
-    description: trans("uiComp.moduleCompDesc"),
-    categories: [],
-    keywords: trans("uiComp.moduleCompKeywords"),
-    comp: ModuleComp,
-    layoutInfo: {
-      w: 12,
-      h: 40,
-    },
-  },
 
   // mixed
 

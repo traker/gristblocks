@@ -41,6 +41,30 @@ maintenir.
 Effet mesuré : dépôt source **87 → 74 Mo**, bundle du Studio **13 117 → 13 039 kB**
 (−78 kB : quelques icônes étaient bel et bien embarquées).
 
+## Le registre suit la liste blanche (coupe franche)
+
+`comps/index.tsx` n'enregistre plus que les **73** types que la garde autorise :
+43 composants ont été retirés (graphiques ECharts, cartes OpenLayers, éditeurs
+BPMN/JSON/texte riche, chat, réunions, iframe, `custom`, `module`…).
+
+| Mesure | Avant | Après |
+|---|---|---|
+| Composants enregistrés | 116 | **73** |
+| Bundle du Studio | 13 039 kB | **11 012 kB** (−15,5 %) |
+| Bundle gzip | 3 882 kB | **3 290 kB** |
+
+**La cohérence est testée**, pas espérée : `registryPolicy.test.ts` échoue si un
+type autorisé n'est pas enregistré (un DSL valide que rien n'affiche) ou si un
+composant enregistré n'est pas autorisé (du poids pour rien).
+
+### Ajouter un composant
+
+1. l'ajouter à la bonne liste `ALLOWED_*` dans `grist-bridge/src/dslGuard.ts` ;
+2. l'ajouter à `uiCompMap` dans `comps/index.tsx`.
+
+Le test échoue tant que les deux ne sont pas faits — c'est la garantie qu'une
+extension du panel ne peut pas passer inaperçue.
+
 ## Mettre à jour depuis l'amont
 
 ```bash
