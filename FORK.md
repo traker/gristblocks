@@ -24,6 +24,23 @@ maintenir.
 | `packages/lowcoder/src/gristblocks-studio/` | notre code (Studio, pages, runtime) |
 | Reste | identique à l'amont 3.0.0, sauf retrait des artefacts de build |
 
+## Ce qui a été retiré (et pourquoi)
+
+| Retrait | Volume | Raison |
+|---|---|---|
+| **3 388 icônes non référencées** | 18,7 Mo (dont 122 fichiers `v2` à eux seuls 14,9 Mo) | aucune n'est exportée par `icons/index.tsx` ni importée par un chemin ; les 713 restantes couvrent les 470 exports du baril |
+| `packages/lowcoder-plugin-demo` | 68 Ko | démo, rien ne l'importe |
+| `packages/lowcoder-cli-template-typescript` | 140 Ko | gabarit de CLI, inutilisé ici |
+| `packages/lowcoder-sdk-webpack-bundle` | 5,0 Mo | bundle précompilé du SDK, inutilisé |
+| `analyse.html`, `stats.html` | 12,4 Mo | rapports de build générés, pas de la source |
+
+⚠️ `packages/lowcoder-cli` (84 Ko) est **conservé** : les scripts de build de
+`lowcoder-comps` l'appellent (`lowcoder-cli build`). Le retirer cassait
+`yarn install` sans rien gagner.
+
+Effet mesuré : dépôt source **87 → 74 Mo**, bundle du Studio **13 117 → 13 039 kB**
+(−78 kB : quelques icônes étaient bel et bien embarquées).
+
 ## Mettre à jour depuis l'amont
 
 ```bash
