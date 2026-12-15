@@ -92,8 +92,8 @@ Pour le périmètre exact et les limites, voir [RELEASE-0.1.md](RELEASE-0.1.md) 
 
 Le démonstrateur de maintenance a validé les lectures et écritures Grist, les
 interactions réactives et la configuration déclarative. Ce code, et tout ce qui a
-suivi, est **présent dans ce dépôt** depuis le 13 décembre 2026 (fork du client
-Lowcoder, branche `feat/fork-client`) : les affirmations de cette section ne sont
+suivi, est **présent sur `main`** depuis le 15 décembre 2026 (fusion de la branche
+`feat/fork-client`, commit `a8768a3`) : les affirmations de cette section ne sont
 plus des présomptions mais des faits vérifiables par `git log` et par les tests.
 
 **Méthode : une modification → un test → une validation → un commit.** Conserver le démonstrateur comme test de non-régression, et ne pas introduire de logique spécifique à la maintenance dans le bridge générique.

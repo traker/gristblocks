@@ -10,6 +10,10 @@ configuration »), lit l'interface du document, l'édite, l'enregistre — et re
 
 ## État : version 0.1
 
+Le code est sur `main` depuis le 15 décembre 2026 (fusion de `feat/fork-client`,
+commit `a8768a3`). Le dépôt n'est plus documentaire : il contient le fork du
+client et le pont Grist.
+
 Voir **[docs/RELEASE-0.1.md](docs/RELEASE-0.1.md)** pour le périmètre exact, les
 mesures et les **limites connues** — à lire avant de s'appuyer dessus.
 

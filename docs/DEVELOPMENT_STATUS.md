@@ -46,6 +46,7 @@ Grist (27 modules, aucune dépendance à Lowcoder).
 | 13 déc. 2026 | Élagage : 3 388 icônes non référencées, 3 paquets inutilisés ; registre ramené aux **73** composants autorisés (bundle −15,5 %) |
 | 14 déc. 2026 | Correction : le Studio refusait son propre DSL de départ en mode autonome (page blanche) |
 | 15 déc. 2026 | **Version 0.1** : périmètre figé et documenté |
+| 15 déc. 2026 | **Fusion sur `main`** (`a8768a3`) : le code rejoint la documentation dans le dépôt public |
 
 Les jalons antérieurs (P1 runtime et lecture, P2 interactions, P3 écriture, P4
 configuration déclarative, P5 Studio) ont été décrits dans ce document au fil de
