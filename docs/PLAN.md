@@ -49,12 +49,12 @@ client/                         fork du client Lowcoder 3.0.0 (source seul)
 
 ## 4. Paliers
 
-| # | Palier | Critère de sortie |
-|---|---|---|
-| **F1** | **Élaguer le fork** : retirer ce qui n'est pas nécessaire au Studio et au runtime (SDK, CLI, démos, jeux d'icônes non utilisés) | build vert après chaque retrait, taille du fork et du bundle **mesurées** |
-| F2 | **Runtime** : `apps/runtime` dans le fork, rendu du DSL en lecture seule, sans éditeur | widget fonctionnel, taille mesurée et acceptée |
-| F3 | **Sortie des `gb*`** : `QueryDataProvider` (point d'inversion 4) | un `gb*` monté hors éditeur |
-| F4 | **Studio** : page autonome du fork (déjà le cas), puis découpage éventuel | Studio construit et servi depuis ce dépôt |
+| # | Palier | État au 15/12 | Critère de sortie |
+|---|---|---|---|
+| **F1** | Élaguer le fork | **fait** : icônes (−18,7 Mo), 3 paquets, registre ramené à 73 composants (bundle −15,5 %) | build vert, tailles mesurées |
+| F2 | Runtime séparé | **abandonné** : le Studio *est* la page servie dans Grist (décision du 15/12) | — |
+| F3 | Sortie des `gb*` (`QueryDataProvider`) | **non commencé** — n'est plus bloquant : les `gb*` vivent dans l'application | un `gb*` monté hors éditeur |
+| F4 | Studio autonome | **fait** : construit et servi depuis ce dépôt | Studio construit et servi depuis ce dépôt |
 
 F1 est le premier chantier : chaque retrait se **mesure** (`du`, taille du
 bundle) et se **vérifie** (tests + build). Aucun retrait « au jugé ».
@@ -71,14 +71,9 @@ bundle) et se **vérifie** (tests + build). Aucun retrait « au jugé ».
 
 ## 6. Prochaine action
 
-**F1 — élaguer.** Première cible mesurable : le jeu d'icônes
-(`packages/lowcoder-design/src/icons`, **35 Mo, 4 101 fichiers**). Savoir quels
-jeux sont réellement importés (`remix` 12 Mo, `v2` 17 Mo, `flags` 5,7 Mo) donne
-un gain immédiat sans toucher au comportement — et c'est un retrait vérifiable
-par le build.
+**Le poids du Studio** : 11,0 Mo, dont l'essentiel vient de l'application
+embarquée (antd, composants, éditeur). Mesurer la composition du bundle avant de
+couper, comme pour le registre : un build avec `PropertyView` et la palette
+retirés, comparé chiffre à chiffre.
 
-Puis les paquets manifestement inutiles au produit : `lowcoder-cli`,
-`lowcoder-cli-template-typescript`, `lowcoder-plugin-demo`,
-`lowcoder-sdk-webpack-bundle`.
-
-⚠️ Chaque retrait : `yarn install` → tests → build. Pas de lot de 10 retraits.
+Si le gain est faible, la cible « < 2 Mo » devra être révisée plutôt que forcée.
