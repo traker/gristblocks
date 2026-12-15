@@ -5,6 +5,20 @@
 
 > **Attention à la provenance :** ce document décrit aussi des validations effectuées dans le dépôt de développement **Lowcoder local**, sur la branche `gristblocks/p1-runtime-sync`. Il ne constitue pas une preuve que le code correspondant se trouve sur la branche `main` du dépôt public `traker/gristblocks`. Au moment de la revue documentaire, ce dépôt public contient essentiellement sa documentation et sa licence.
 
+## Version 0.1 — livrée le 15 décembre 2026
+
+Le dépôt n'est plus seulement documentaire : il contient le **fork du client
+Lowcoder** (`client/`) et le pont Grist (`client/packages/grist-bridge`). Le
+Studio s'ouvre depuis Grist (« Ouvrir la configuration »), édite des interfaces,
+les enregistre dans le document, et les écritures métier fonctionnent sur un
+document réel.
+
+Voir **[RELEASE-0.1.md](RELEASE-0.1.md)** pour le périmètre exact, les mesures
+(1 261 + 472 tests, bundle 11 Mo) et les **limites connues** — à lire avant de
+s'appuyer dessus.
+
+Branche : `feat/fork-client`, non fusionnée sur `main` à ce jour.
+
 ## Objectif et architecture
 
 Construire et exécuter des interfaces métier pour Grist avec un Studio visuel et un runtime Lowcoder standalone, **sans serveur Lowcoder**.
