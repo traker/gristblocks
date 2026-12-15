@@ -85,24 +85,6 @@ rouvrir ce choix, pas seulement d'ajouter deux lignes.
 Le test échoue tant que les deux ne sont pas faits — c'est la garantie qu'une
 extension du panel ne peut pas passer inaperçue.
 
-## Le widget (page statique servie à Grist)
-
-| Page | Rôle | Build |
-|---|---|---|
-| `gristblocks-studio.html` | **Studio** : édition, onglet Écriture, persistance | `vite.gristblocks-studio.mts` → `dist-gristblocks-studio` |
-| `gristblocks-widget.html` | **Widget** : lecture seule de l'interface du document | `vite.gristblocks-widget.mts` → `dist-gristblocks-widget` |
-
-Le widget fait une chose : `initGristHost()` → `loadInterfaces(docApi)` →
-`pickStartupInterface()` → `parseDslForStore()` (garde) → rendu. **Aucun backend** :
-le bundle est statique, les données et le DSL viennent du document Grist.
-
-Hors Grist, la page affiche « Cette page doit être ouverte dans Grist » — elle ne
-reste pas blanche, ce qui rend le bundle vérifiable en local.
-
-⚠️ **Ce que le widget ne fait pas encore** : l'écriture métier. Elle passera par
-l'action `triggerHostEvent` (déjà testée dans le Studio) ; le brancher ici est la
-prochaine étape.
-
 ## Mettre à jour depuis l'amont
 
 ```bash

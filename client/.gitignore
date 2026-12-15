@@ -75,4 +75,3 @@ vite.config.mts.timestamp-*.mjs
 /packages/lowcoder/dist-gristblocks
 /packages/lowcoder/dist-gristblocks-studio
 /packages/grist-bridge/dist
-/packages/lowcoder/dist-gristblocks-widget
