@@ -59,6 +59,36 @@ client/                         fork du client Lowcoder 3.0.0 (source seul)
 F1 est le premier chantier : chaque retrait se **mesure** (`du`, taille du
 bundle) et se **vérifie** (tests + build). Aucun retrait « au jugé ».
 
+## 4 bis. Le poids : ce qui a été mesuré, et ce que ça élimine
+
+Mesures sur le build réel (15 décembre 2026), avant toute modification :
+
+| Essai | Chunk principal | gzip |
+|---|---|---|
+| Studio complet (73 composants) | 10 996 kB | 3 290 kB |
+| **Runtime seul** (même registre) | 10 844 kB | — |
+| **Registre réduit à 8 composants** | **8 952 kB** | 2 628 kB |
+
+### Ce que ces chiffres éliminent
+
+- **Séparer runtime et studio** : **~150 kB (1,4 %)**. Les deux modes chargent les
+  mêmes composants ; seul le code d'édition diffère, et il est petit.
+- **Découper l'éditeur** (`pages/editor`, `PropertyView`, palette) : **~420 kB (4 %)**.
+- **Charger les composants à la demande** : **~2 044 kB (18,6 %)** en passant de 73
+  à 8 composants. C'est le meilleur des trois — et il reste modeste.
+
+### Ce que ça implique
+
+Le plancher d'une page qui embarque la pile de rendu Lowcoder est **~9 Mo**
+(antd ≈ 3,5 Mo, plus `lowcoder-design`, `lowcoder-core`, les éditeurs de code,
+l'i18n). Aucune stratégie de chargement ne descend en dessous : pour un widget
+léger, il faudrait un **moteur de rendu réduit** (un sous-ensemble de composants
+réimplémenté sans antd), ce qui est un autre projet.
+
+**Décision** : ne pas engager le chargement à la demande maintenant. Le gain
+(3,29 → 2,63 Mo gzip) ne justifie ni les quelques jours de travail ni la
+complexité d'un registre asynchrone, alors que le plancher reste à 9 Mo.
+
 ## 5. Dette suivie
 
 | # | Dette | Politique |
