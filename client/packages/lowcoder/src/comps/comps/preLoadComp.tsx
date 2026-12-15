@@ -1,0 +1,1 @@
+export { PreloadComp } from "./preLoadComp/preLoadComp"; 

@@ -1,23 +1,65 @@
 # GristBlocks
 
-**GristBlocks** est un projet de constructeur visuel d'interfaces métier pour [Grist](https://www.getgrist.com/), utilisant les composants et le DSL de Lowcoder **sans serveur Lowcoder**.
+Constructeur visuel d'interfaces métier pour [Grist](https://www.getgrist.com/),
+utilisant les composants et le DSL de [Lowcoder](https://github.com/lowcoder-org/lowcoder)
+**sans serveur Lowcoder**.
 
-Le projet vise à permettre de concevoir une interface dans un **Studio**, de l'exécuter dans un **Runtime** séparé, et de lire ou modifier les données métier via les API de Grist. Grist reste la source de vérité pour les tables, colonnes, formules, permissions et données.
+Une seule page statique : le **Studio**. Il s'ouvre depuis Grist (« Ouvrir la
+configuration »), lit l'interface du document, l'édite, l'enregistre — et rend les
+écritures métier. Aucun backend, aucun service à héberger.
 
-## État du projet
+## État : version 0.1
 
-Le développement est **en cours**. Un démonstrateur Runtime a validé des lectures, interactions et écritures Grist ; un Studio local permet déjà de rendre et déplacer des Inputs et Buttons natifs Lowcoder. Les liaisons visuelles aux tables et colonnes Grist, la persistance des interfaces et les contrôles de sécurité du chargement des DSL restent à développer ou à finaliser.
+Voir **[docs/RELEASE-0.1.md](docs/RELEASE-0.1.md)** pour le périmètre exact, les
+mesures et les **limites connues** — à lire avant de s'appuyer dessus.
 
-**Important :** ces validations proviennent d'un environnement de développement Lowcoder local. Leur code n'est pas nécessairement présent dans ce dépôt GitHub public, qui ne constitue pas encore une distribution installable du Studio ou du Runtime. Aucune procédure d'installation publique n'est annoncée à ce stade.
+| | |
+|---|---|
+| Tests | 1 261 (Studio) + 472 (pont Grist) |
+| Bundle du Studio | 11,0 Mo (3,3 Mo gzip) |
+| Backend requis | **aucun** — vérifié : 5 requêtes réseau, 0 appel `/api/` |
+
+## Construire et lancer
+
+```bash
+cd client
+yarn install
+
+# le pont Grist (règles, schéma, persistance) — source de vérité
+yarn workspace @gristblocks/grist-bridge test
+
+# le Studio
+cd packages/lowcoder
+../../node_modules/.bin/vite build --config vite.gristblocks-studio.mts
+# → dist-gristblocks-studio/ : à servir statiquement, tel quel
+```
+
+Dans Grist : créer un widget « Custom », lui donner l'URL de
+`gristblocks-studio.html`, puis « Ouvrir la configuration ».
+
+Banc d'essai local, sans Grist : `gristblocks-studio.html?demo=1`.
+
+## Ce dépôt est un fork
+
+`client/` est une copie du client Lowcoder 3.0.0, avec notre pont Grist en
+workspace. **[FORK.md](FORK.md)** documente les écarts assumés avec l'amont, la
+procédure de mise à jour et les commandes de vérification.
+
+Licence : **AGPL-3.0** (voir `LICENSE` et `NOTICE`).
 
 ## Documentation
 
-- [Vision produit et périmètre](docs/PRODUCT_VISION.md) — objectifs, architecture, exclusions et jalons de cadrage.
-- [État du développement](docs/DEVELOPMENT_STATUS.md) — réalisations vérifiées, limites et prochaines étapes proposées.
+- **[RELEASE-0.1.md](docs/RELEASE-0.1.md)** — ce qui fonctionne, ce qui ne fonctionne pas encore.
+- **[PRODUCT_VISION.md](docs/PRODUCT_VISION.md)** — objectifs, architecture, exclusions.
+- **[DEVELOPMENT_STATUS.md](docs/DEVELOPMENT_STATUS.md)** — état actuel et historique daté.
+- **[PLAN.md](docs/PLAN.md)** — prochaines étapes et critères de sortie.
+- **[FORK.md](FORK.md)** — provenance du code et écarts avec l'amont.
 
 ## Principes
 
-- Réutiliser les mécanismes frontend natifs Lowcoder plutôt que créer un moteur ou un DSL parallèle.
-- Garder le Studio distinct du Runtime.
-- Ne pas exposer de JavaScript personnalisé ni de requêtes HTTP externes configurables aux utilisateurs ; la sécurité du chargement des DSL doit être vérifiée avant mise à disposition.
-- Avancer par étapes : **une modification → tests → validation → commit**.
+- **Réutiliser** les mécanismes natifs Lowcoder (composants, DSL, dispatch) plutôt
+  que réécrire un moteur ou inventer un DSL parallèle.
+- **Une seule page** : le Studio. Pas de runtime séparé à maintenir.
+- **La garde avant le montage** : un DSL hors politique est refusé avant toute
+  instanciation de composant.
+- **Une modification → tests → validation → commit.** Pas de push sans accord.

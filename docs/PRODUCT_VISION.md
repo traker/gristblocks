@@ -61,29 +61,39 @@ Prendre le builder Lowcoder comme **référence** et réutiliser ses mécanismes
 
 Si une fonction du builder dépend trop du backend, implémenter seulement la fonction minimale nécessaire dans le Studio. Ne pas réécrire le moteur de rendu.
 
-## Jalons : cadrage initial et progression
+## Jalons : cadrage initial et état au 15 décembre 2026
 
-Les jalons du 9 novembre 2026 décrivaient une **direction de travail**, non une liste de fonctionnalités déjà réalisées :
+Les jalons du 9 novembre 2026 décrivaient une **direction de travail**, non une
+liste de fonctionnalités déjà réalisées. Leur état, mesuré :
 
-| Jalon initial | Objectif initial |
-| --- | --- |
-| P5.1 | Explorer le frontend du builder Lowcoder et ses dépendances serveur. |
-| P5.2 | Ajouter un premier Input éditable (création, sélection, libellé, aperçu). |
-| P5.3 | Sélectionner visuellement une table et une colonne Grist pour lier l'Input. |
-| P5.4 | Étendre à Button et Table avec propriétés et actions essentielles. |
-| P5.5 | Enregistrer et recharger DSL, bindings et métadonnées depuis une table Grist. |
-| Suite | Réédition, duplication, templates, mise en page et nouveaux composants. |
+| Jalon initial | Objectif | État |
+| --- | --- | --- |
+| P5.1 | Explorer le frontend du builder et ses dépendances serveur | **fait** |
+| P5.2 | Premier Input éditable (création, sélection, libellé, aperçu) | **fait** |
+| P5.3 | Sélectionner visuellement une table et une colonne Grist | **fait** — sélecteurs de table et de colonnes, alimentés par le schéma Grist |
+| P5.4 | Étendre à Button et Table, propriétés et actions essentielles | **fait** — 73 types autorisés, inspecteur natif |
+| P5.5 | Enregistrer et recharger DSL, bindings et métadonnées depuis Grist | **fait** — table `Gristblocks_Interfaces`, export/import v2 et v1 |
+| Suite | Réédition, duplication, templates, nouveaux composants | partiel : réédition faite ; duplication et templates à cadrer |
 
-**Évolution du séquencement :** le développement local a introduit un Button natif et stabilisé le placement de plusieurs composants avant de réaliser la sélection visuelle table/colonne Grist. Les numéros P5.3.1 et P5.3.2 désignent ces étapes locales validées ; ils ne signifient pas que l'objectif initial de liaison Grist de P5.3 est terminé.
+S'y sont ajoutés, hors jalons initiaux :
 
-Les prochaines sous-étapes **proposées, non encore approuvées**, sont la sélection native Input/Button (P5.3.3) puis un inspecteur contextuel (P5.3.4), avant les sélecteurs de table/colonne et les bindings visuels Grist. Les étapes ultérieures (actions, persistance, réédition, templates) restent à détailler après validation de leurs dépendances.
+- **l'écriture métier déclarative** (onglet « Écriture » : table, opération,
+  colonnes ← composants, confirmation, `applyUserActions`) — validée sur un
+  document réel ;
+- **la garde du DSL** (types, actions, événements, requêtes bornés), appliquée
+  avant tout montage ;
+- **l'autonomie** : page statique, aucun backend Lowcoder, et le code vit dans ce
+  dépôt (fork du client 3.0.0).
 
-Pour l'état des réalisations et les références de commits, consulter [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md).
-
-L'externalisation d'un JSON de configuration (ancien P4.5.2) n'est pas la priorité produit immédiate.
+Pour le périmètre exact et les limites, voir [RELEASE-0.1.md](RELEASE-0.1.md) et
+[DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md).
 
 ## État de départ et méthode
 
-Le démonstrateur de maintenance a validé le runtime standalone, les lectures et écritures Grist, les interactions réactives et la configuration déclarative. La séparation de la configuration métier dans un module TypeScript (P4.5.1) a été **validée par build et test**. La présence de ces modifications dans un commit local ou dans ce dépôt GitHub n'est pas présumée.
+Le démonstrateur de maintenance a validé les lectures et écritures Grist, les
+interactions réactives et la configuration déclarative. Ce code, et tout ce qui a
+suivi, est **présent dans ce dépôt** depuis le 13 décembre 2026 (fork du client
+Lowcoder, branche `feat/fork-client`) : les affirmations de cette section ne sont
+plus des présomptions mais des faits vérifiables par `git log` et par les tests.
 
 **Méthode : une modification → un test → une validation → un commit.** Conserver le démonstrateur comme test de non-régression, et ne pas introduire de logique spécifique à la maintenance dans le bridge générique.

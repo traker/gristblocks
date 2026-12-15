@@ -1,0 +1,77 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/packages/*/node_modules
+/packages/*/dist
+/packages/*/tsdoc-metadata.json
+/.pnp
+.pnp.js
+/.wrangler/
+
+# testing
+/**/coverage
+
+
+# production
+/build
+/packages/lowcoder/build
+
+# misc
+.DS_Store
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+/out
+/public/fonts/*
+/src/assets/icons/fonts/*
+.idea
+.storybook-out/
+cypress/videos
+cypress/screenshots
+/cypress.env.json
+
+storybook-static/*
+build-storybook.log
+
+TODO
+
+# GristBlocks : le cache Yarn n'est PAS versionné (l'amont le fait en
+# zero-install). 292 Mo de zips pour rejouer un `yarn install` de 12 s avec
+# réseau : le compromis n'est pas tenu ici.
+.yarn/*
+.yarn/cache
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
+
+/ossutil_output
+package-lock.json
+
+op.mjs
+
+# ⚠️ Artefacts de transpilation de Vite : `vite.config.mts` est recompilé à
+# chaque build et déposé à côté de sa source, sous un nom horodaté. Ce sont des
+# déchets de 50 Ko, régénérés en permanence — les versionner produirait un diff
+# parasite à chaque build.
+#
+# ⚠️ UN fichier de ce type est déjà SUIVI dans le dépôt amont
+# (`packages/lowcoder/vite.config.mts.timestamp-*.mjs`, introduit par un merge
+# de PR automatisée). Il est donc laissé tel quel : cette règle ne concerne que
+# les nouveaux, et n'exige aucun `git rm`.
+vite.config.mts.timestamp-*.mjs
+
+# GristBlocks : artefacts de build propres au projet. L'amont n'en avait pas
+# besoin, c'était le .gitignore du dépôt parent qui les couvrait.
+/packages/lowcoder/dist
+/packages/lowcoder/dist-gristblocks
+/packages/lowcoder/dist-gristblocks-studio
+/packages/grist-bridge/dist
